@@ -1,0 +1,241 @@
+
+Definitions for use in Nebulator scripts.
+
+# Chords
+These are the built-in chords. You can add your own in your user settings.
+
+Chord | Notes | Description
+----- | ----- | -----------
+M | 1 3 5 | Named after the major 3rd interval between root and 3.
+m | 1 b3 5 | Named after the minor 3rd interval between root and b3.
+7 | 1 3 5 b7 | Also called dominant 7th.
+M7 | 1 3 5 7 | Named after the major 7th interval between root and 7th major scale note.
+m7 | 1 b3 5 b7 | 
+6 | 1 3 5 6 | Major chord with 6th major scale note added.
+m6 | 1 b3 5 6 | Minor chord with 6th major scale note added.
+dim | 1 b3 b5 | 
+dim7 | 1 b3 b5 bb7 | 
+m7b5 | 1 b3 b5 b7 | Also called minor 7b5.
+aug | 1 3 #5 | 
+7#5 | 1 3 #5 b7 | 
+9 | 1 3 5 b7 9 | 
+7#9 | 1 3 5 b7 #9 | The 'Hendrix' chord.
+M9 | 1 3 5 7 9 | 
+Madd9 | 1 3 5 9 | Chords extended beyond the octave are called 'added' when the 7th is not present.
+m9 | 1 b3 5 b7 9 | 
+madd9 | 1 b3 5 9 | 
+11 | 1 3 5 b7 9 11 | The 3rd is often omitted to avoid a clash with the 11th.
+m11 | 1 b3 5 b7 9 11 | 
+7#11 | 1 3 5 b7 #11 | Often used in preference to 11th chords to avoid the dissonant clash between 11 and 3 .
+M7#11 | 1 3 5 7 9 #11 | 
+13 | 1 3 5 b7 9 11 13 | The 11th is often omitted to avoid a clash with the 3rd.
+M13 | 1 3 5 7 9 11 13 | The 11th is often omitted to avoid a clash with the 3rd.
+m13 | 1 b3 5 b7 9 11 13 | 
+sus4 | 1 4 5 | 
+sus2 | 1 2 5 | Sometimes considered as an inverted sus4 (GCD).
+5 | 1 5 | Power chord.
+
+# Midi Instruments
+
+Instrument | Number
+---------- | ------
+AcousticGrandPiano | 0
+BrightAcousticPiano | 1
+ElectricGrandPiano | 2
+HonkyTonkPiano | 3
+ElectricPiano1 | 4
+ElectricPiano2 | 5
+Harpsichord | 6
+Clavinet | 7
+Celesta | 8
+Glockenspiel |  9
+MusicBox | 10
+Vibraphone | 11
+Marimba | 12
+Xylophone | 13
+TubularBells | 14
+Dulcimer | 15
+DrawbarOrgan | 16
+PercussiveOrgan | 17
+RockOrgan | 18
+ChurchOrgan | 19
+ReedOrgan | 20
+Accordion | 21
+Harmonica | 22
+TangoAccordion | 23
+AcousticGuitarNylon | 24
+AcousticGuitarSteel | 25
+ElectricGuitarJazz | 26
+ElectricGuitarClean | 27
+ElectricGuitarMuted | 28
+OverdrivenGuitar | 29
+DistortionGuitar | 30
+GuitarHarmonics | 31
+AcousticBass | 32
+ElectricBassFinger | 33
+ElectricBassPick | 34
+FretlessBass | 35
+SlapBass1 | 36
+SlapBass2 | 37
+SynthBass1 | 38
+SynthBass2 | 39
+Violin | 40
+Viola | 41
+Cello | 42
+Contrabass | 43
+TremoloStrings | 44
+PizzicatoStrings | 45
+OrchestralHarp | 46
+Timpani | 47
+StringEnsemble1 | 48
+StringEnsemble2 | 49
+SynthStrings1 | 50
+SynthStrings2 | 51
+ChoirAahs | 52
+VoiceOohs | 53
+SynthVoice | 54
+OrchestraHit | 55
+Trumpet | 56
+Trombone | 57
+Tuba | 58
+MutedTrumpet | 59
+FrenchHorn | 60
+BrassSection | 61
+SynthBrass1 | 62
+SynthBrass2 | 63
+SopranoSax | 64
+AltoSax | 65
+TenorSax | 66
+BaritoneSax | 67
+Oboe | 68
+EnglishHorn | 69
+Bassoon | 70
+Clarinet | 71
+Piccolo | 72
+Flute | 73
+Recorder | 74
+PanFlute | 75
+BlownBottle | 76
+Shakuhachi | 77
+Whistle | 78
+Ocarina | 79
+Lead1Square | 80
+Lead2Sawtooth | 81
+Lead3Calliope | 82
+Lead4Chiff | 83
+Lead5Charang | 84
+Lead6Voice | 85
+Lead7Fifths | 86
+Lead8BassAndLead | 87
+Pad1NewAge | 88
+Pad2Warm | 89
+Pad3Polysynth | 90
+Pad4Choir | 91
+Pad5Bowed | 92
+Pad6Metallic | 93
+Pad7Halo | 94
+Pad8Sweep | 95
+Fx1Rain | 96
+Fx2Soundtrack | 97
+Fx3Crystal | 98
+Fx4Atmosphere | 99
+Fx5Brightness | 100
+Fx6Goblins | 101
+Fx7Echoes | 102
+Fx8SciFi | 103
+Sitar | 104
+Banjo | 105
+Shamisen | 106
+Koto | 107
+Kalimba | 108
+BagPipe | 109
+Fiddle | 110
+Shanai | 111
+TinkleBell | 112
+Agogo | 113
+SteelDrums | 114
+Woodblock | 115
+TaikoDrum | 116
+MelodicTom | 117
+SynthDrum | 118
+ReverseCymbal | 119
+GuitarFretNoise | 120
+BreathNoise | 121
+Seashore | 122
+BirdTweet | 123
+TelephoneRing | 124
+Helicopter | 125
+Applause | 126
+Gunshot | 127
+
+# Midi Drums
+
+Drum | Number
+---- | ------
+AcousticBassDrum | 35
+BassDrum1 | 36
+SideStick | 37
+AcousticSnare | 38
+HandClap | 39
+ElectricSnare | 40
+LowFloorTom | 41
+ClosedHiHat | 42
+HighFloorTom | 43
+PedalHiHat | 44
+LowTom | 45
+OpenHiHat | 46
+LowMidTom | 47
+HiMidTom | 48
+CrashCymbal1 | 49
+HighTom | 50
+RideCymbal1 | 51
+ChineseCymbal | 52
+RideBell | 53
+Tambourine | 54
+SplashCymbal | 55
+Cowbell | 56
+CrashCymbal2 | 57
+Vibraslap | 58
+RideCymbal2 | 59
+HiBongo | 60
+LowBongo | 61
+MuteHiConga | 62
+OpenHiConga | 63
+LowConga | 64
+HighTimbale | 65
+LowTimbale | 66
+HighAgogo | 67
+LowAgogo | 68
+Cabasa | 69
+Maracas | 70
+ShortWhistle | 71
+LongWhistle | 72
+ShortGuiro | 73
+LongGuiro | 74
+Claves | 75
+HiWoodBlock | 76
+LowWoodBlock | 77
+MuteCuica | 78
+OpenCuica | 79
+MuteTriangle | 80
+OpenTriangle | 81
+
+# Midi Controllers
+
+Controller | Number
+---------- | ------
+BankSelect | 0
+Modulation | 1
+BreathController | 2
+FootController | 4
+MainVolume | 7
+Pan | 10
+Expression | 11
+BankSelectLsb | 32
+Sustain | 64
+Portamento | 65
+Sostenuto | 66
+SoftPedal | 67
+LegatoFootswitch | 68
+ResetAllControllers | 121
+AllNotesOff | 123
