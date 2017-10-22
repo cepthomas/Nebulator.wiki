@@ -14,13 +14,20 @@ temp\*.cs | Generated C# files which are compiled and executed.
 declarative.mp3 | A bit of some generated sound (not music!) using my DAW with good instruments and lots of reverb. I like lots of reverb.
 
 # Time
-Nebulator does not use traditional music time but rather a simple representation like 0.00, 1.01, 19.10, 28.15, etc.
+Nebulator does not use traditional music time but rather a simple representation like 0.25, 28.75, 1.1/2, 19.3/16, etc.
 This is referred to as Tick.Tock. Tick sort of corresponds to a beat (or whatever you mean it to be)
-and Tock is one subdivision of a Tick (see `config()`). This does fight a bit with the midi notion of a tick
+and Tock is one hundredth of a Tick. This does fight a bit with the midi notion of a tick
 but I like the poetry of it. Also contrary to tradition, the time values are all 0-based. This all makes sense
 to a software engineer.
 
-The speed (inverse of tempo) setting on the main UI is the number of seconds per Tick - bigger is slower.
+Previous incarnations used a floating point number instead of the Time class but this caused some annoying
+edge conditions. The Time resolution was increased to hundredths which gives us e.g. 6.25 msec resolution
+at 100 bpm. From the interwebs: `Generally 96 PPQ is sufficient to capture enough temporal variation. 
+However, some musicians like to work with PPQs around 960 or more.` And for measurements of real drummers:
+`Gaussian distribution with a mean value 157 ms and a standard deviation of 8.7 ms.` The wobbler uses 3SD which is 25 msec.
+So, the overall precision is not ideal but still should be useful.
+
+The speed (inverse of tempo) setting on the main UI is the number of seconds per Tick - meaning bigger is slower.
 
 Realtime timing uses the Win multimedia timer. There are some inherent problems with the .NET implementations that
 use simple interop. The NebTimer tightens the errors considerably without compromising by using a whole core
@@ -43,14 +50,6 @@ are referenced.
 ```c#
 include(utils.neb);
 ```
-
-# Configuration
-```c#
-config(tpt)
-```
-There are a few options that may be set in the neb file.
-- tpt: Ticks per Tock - subdivision preference.
-- ha! there are no other options right now.
 
 # Variable and Constant Definitions
 All values are integer, typically in the min/max midi value range.
