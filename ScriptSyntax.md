@@ -101,13 +101,14 @@ Define a patch (optional). They get sent once at beginning. Really only needed i
 
 # Music Sequence Definitions
 ```c#
-track(name, channel, wobvol)
+track(name, channel, wobvol, wobtime1, wobtime2)
 ```
 A neb track is associated with a midi channel. It contains all loops defined after it until
 the next non-loop() statement.
 - name: Track name.
 - channel: Midi channel number to play on.
 - wobvol: Amount to vary volume by - integer or const. Optional.
+- wobtime1/2: Amount to vary time by (before/after) - integer or const. Optional.
 
 ```c#
 seq(name, lenticks)

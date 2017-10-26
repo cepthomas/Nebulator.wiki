@@ -14,7 +14,7 @@ m7 | 1 b3 5 b7 |
 6 | 1 3 5 6 | Major chord with 6th major scale note added.
 m6 | 1 b3 5 6 | Minor chord with 6th major scale note added.
 dim | 1 b3 b5 | 
-dim7 | 1 b3 b5 bb7 | 
+dim7 | 1 b3 b5 6 | 6 synonym is bb7
 m7b5 | 1 b3 b5 b7 | Also called minor 7b5.
 aug | 1 3 #5 | 
 7#5 | 1 3 #5 b7 | 
