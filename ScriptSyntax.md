@@ -108,7 +108,7 @@ the next non-loop() statement.
 - name: Track name.
 - channel: Midi channel number to play on.
 - wobvol: Amount to vary volume by - integer or const. Optional.
-- wobtime1/2: Amount to vary time by (before/after) - integer or const. Optional.
+- wobtime1/2: Amount to vary time by (before/after) - integer or const. Optional. Note - a bit wobbly still...
 
 ```c#
 seq(name, lenticks)
