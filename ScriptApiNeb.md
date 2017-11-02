@@ -29,7 +29,12 @@ Neb step clock is running.
 ```c#
 float speed
 ```
-Current Nebulator speed in seconds per Tick.
+Current Nebulator speed in Ticks per minute - roughly equivalent to BPM.
+
+```c#
+int tocksPerTick
+```
+Tock subdivision. Currently fixed at 100.
 
 
 # Nebulator Functions
