@@ -53,53 +53,50 @@ include(utils.neb);
 All values are integer, typically in the min/max midi value range.
 
 ```c#
-const(name, value)
+name = const(value)
 ```
 Define an integer constant. Used for time definitions, default values (e.g. volume), etc.
 - name: Used as reference in subsequent sections.
 - value: The constant value.
 
 ```c#
-var(name, value)
+name = var(value)
 ```
 Define a variable. Used for dynamic things like midi control, note number, UI color, etc.
 - name: Used as reference in subsequent sections.
 - value: The initial integer value.
 
 ```c#
-midiin(channel, controller, varname)
+name = midiin(channel, controller, varname)
 ```
 Define a midi input.
+- name: Used as reference in subsequent sections.
 - channel: Midi channel number.
 - controller: The midi controller - integer or value from [ScriptDefinitions](ScriptDefinitions).
 - varname: Defined var.
 
 ```c#
-midiout(channel, controller, varname)
+name = midiout(channel, controller, varname)
 ```
 Define a midi output.
+- name: Used as reference in subsequent sections.
 - channel: Midi channel number.
 - controller: The midi controller - integer or value from [ScriptDefinitions](ScriptDefinitions).
 - varname: Defined var.
 
 ```c#
-lever(min, max, varname)
+name = lever(min, max, varname)
 ```
 Define a lever. Levers are UI controls that appear in the left pane and can control vars.
+- name: Used as reference in subsequent sections.
 - min: Minimum integer value.
 - max: Maximum integer value.
 - varname: Defined var.
 
-```c#
-patch(channel, inst)
-```
-Define a patch (optional). They get sent once at beginning. Really only needed if using the windows GM.
-- channel: Midi channel number.
-- inst: The midi instrument - integer or value from [ScriptDefinitions](ScriptDefinitions).
 
 # Music Sequence Definitions
 ```c#
-track(name, channel, wobvol, wobtime1, wobtime2)
+name = track(channel, wobvol, wobtime1, wobtime2)
 ```
 A neb track is associated with a midi channel. It contains all loops defined after it until
 the next non-loop() statement.
@@ -109,7 +106,7 @@ the next non-loop() statement.
 - wobtime1/2: Amount to vary time by (before/after) - integer or const. Optional. Note - a bit wobbly still...
 
 ```c#
-seq(name, lenticks)
+name = seq(lenticks)
 ```
 Sequence definition. A sequence contains all notes defined after it until the next non-note() statement.
 - name: Sequence name.
@@ -144,7 +141,7 @@ and compiles the whole mess in memory where it executes.
 
 See [ScriptApiNeb](ScriptApiNeb) and [ScriptApiUi](ScriptApiUi) for all supported functions and the example files.  
 
-One oddity is handlers for value changes by defined vars.
+One oddity is handlers for value changes by defined vars. For instance:
 ```c#
 var(MODN, 0);
 lever(-10, 10, MODN);

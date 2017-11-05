@@ -58,7 +58,7 @@ Send a midi controller immediately.
 ```c#
 void sendPatch(track, patch)
 ```
-Send a midi patch immediately.
+Send a midi patch immediately. Really only needed if using the windows GM.
   - track: Track to send it on - from a track definition.
   - patch: Instrument from [Script Definitions](ScriptDefinitions) or const() or simple integer.
 
