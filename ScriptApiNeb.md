@@ -11,6 +11,8 @@ Called every Tock.
 
 
 # Nebulator Properties
+These are all read only.
+
 ```c#
 int tick
 ```
@@ -32,9 +34,14 @@ float speed
 Current Nebulator speed in Ticks per minute - roughly equivalent to BPM.
 
 ```c#
+int volume
+```
+Current Nebulator master volume - midi velocity.
+
+```c#
 int tocksPerTick
 ```
-Tock subdivision. Currently fixed at 100.
+Tock subdivision. Currently fixed at 96.
 
 
 # Nebulator Functions

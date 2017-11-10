@@ -118,10 +118,11 @@ note(when, which, volume, dur)
 Note definition.
 - when: When to play the note in the sequence, in Tick.Tock format.
 - which: Note definition can take several forms:
-    -   F.4 - Named note with octave.
-    -   F.4.dim7 - Named chord from [ScriptDefinitions](ScriptDefinitions) or user settings.
-    -   SideStick - Drum name from [ScriptDefinitions](ScriptDefinitions).
-    -   57 - Midi note number.
+    - F.4 - Named note with octave.
+    - F.4.dim7 - Named chord from [ScriptDefinitions](ScriptDefinitions) or user settings.
+    - SideStick - Drum name from [ScriptDefinitions](ScriptDefinitions).
+    - 57 - Midi note number.
+    - x---x---x---x--- - a pattern of on (x) or not on (-) in sixteenth notes. Useful for drums.
 - volume: Note volume - integer or const.
 - dur: Optional duration in Tick.Tock format e.g. 2.08. Drums don't use duration.
 
