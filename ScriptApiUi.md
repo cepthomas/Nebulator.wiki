@@ -6,15 +6,18 @@ Note that a lot of these have not been properly tested. Eventually there should 
 full unit tester project.
 
 # Porting Processing Scripts
+(TODO Maybe automagically fix some of these?)  
 It should be fairly easy to port simple Processing scripts, with these caveats:
 - Float inits need to be either `1.23f` or `44`. Values like `3.8` won't work as the .NET default is double.
 - boolean becomes bool.
 - Overridden functions like `void setup()` become `public override void setup()`.
 - The `color` type is now `PColor` to avoid collision with the function of the same name.
-- `mousePressed` is now `mousePressedEvt()`.
+- `mousePressed` is now `mousePressedP`.
 - `mouseWheel()` is different - instead of a `MouseEvent` param there is a `mouseWheelValue` property.
+- frameRate(int rate) is now included in frameRate setter.
 - New properties `alt`, `ctrl`, `shift` which can be used with `key` value instead of deciphering keyCode. keyTyped() is not implemented.
 - Lots of unimplemented functions and properties. If it's not below, it isn't there.
+
 
 # Constants
 ```c#
@@ -49,6 +52,19 @@ int ROUND
 int PROJECT
 int MITER
 int BEVEL
+
+// Color mode
+int RGB
+int HSB
+
+// Cursor types
+int ARROW
+int CROSS
+int TEXT
+int WAIT
+int HAND
+int MOVE
+
 ```
 
 # Objects

@@ -11,37 +11,35 @@ Called every Tock.
 
 
 # Nebulator Properties
-These are all read only.
+```c#
+int tocksPerTick
+```
+Tock subdivision. Currently fixed at 96. Read only.
 
 ```c#
 int tick
 ```
-Current Nebulator Tick.
+Current Nebulator Tick. Read only.
 
 ```c#
 int tock
 ```
-Current Nebulator Tock.
+Current Nebulator Tock. Read only.
 
 ```c#
 bool playing
 ```
-Neb step clock is running.
+Neb step clock is running. Read only.
 
 ```c#
 float speed
 ```
-Current Nebulator speed in Ticks per minute - roughly equivalent to BPM.
+Nebulator speed in Ticks per minute - roughly equivalent to BPM. Read/write.
 
 ```c#
 int volume
 ```
-Current Nebulator master volume - midi velocity.
-
-```c#
-int tocksPerTick
-```
-Tock subdivision. Currently fixed at 96.
+Nebulator master volume - midi velocity. Read/write.
 
 
 # Nebulator Functions
