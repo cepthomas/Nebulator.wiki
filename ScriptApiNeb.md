@@ -46,11 +46,11 @@ Nebulator master volume - midi velocity. Read/write.
 ```c#
 void sendMidiNote(track, note, vol, dur)
 ```
-Send a midi note immediately. Respects solo/mute.
+Send a midi note immediately. Respects solo/mute. Adds a note off to play aftr dur time.
   - track: Track to send it on - from a track definition.
-  - note: See note in [ScriptSyntax](ScriptSyntax).
-  - vol: Note volume.
-  - dur: How long it lasts in Tick.Tock format e.g. 2.08.
+  - note: See note in [ScriptSyntax](ScriptSyntax). Named notes and chords need double quotes.
+  - vol: Note volume. If 0, sends NoteOff instead.
+  - dur: How long it lasts in Tick.Tock representation. If 0.0 doesn't add a subsequent NoteOff so the script can control it directly.
 
 ```c#
 void sendMidiController(track, ctl, val)
@@ -68,8 +68,16 @@ Send a midi patch immediately. Really only needed if using the windows GM.
   - patch: Instrument from [Script Definitions](ScriptDefinitions) or const() or simple integer.
 
 ```c#
-void modulate(Track track, int val)
+void modulate(track, val)
 ```
 Modify all notes on the track.
-  - track: Which track to affect - from a track definition.
+  - track: Which Track to affect - from a Track definition.
   - val: +- notes.
+
+```c#
+void playSequence(track, seq, tick)
+```
+Send a sequence at a specified time.
+  - track: Track to send it on - from a Track definition.
+  - seq: Which defined Sequence to send.
+  - tick: Optional Tick to start at. If not used defaults to now.
