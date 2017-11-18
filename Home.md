@@ -2,7 +2,7 @@
 # Usage
 - Currently this runs only in VS2017, using all the goodness of C#7. No installer yet, it's a build-it-yerself for now. Eventually a Wix project will be created.
 - Left pane is the UI input/output.
-- Right pane is log and midi tracing.
+- Right pane is log and midi tracing. Note that tracing has an impact on performance so use it only when necessary.
 - Main toolbar has global transport control.
 - Basically open a .neb file, press compile, then run.
 - Settings and log are in C:\Users\<user>\AppData\Local\Nebulator.
