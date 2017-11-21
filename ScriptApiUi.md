@@ -13,16 +13,15 @@ It should be fairly easy to port simple Processing scripts using this guidance:
 - Functions with the same name as intrinsic types need `@` e.g. `@int()`.
 - `mouseWheel()` is different - instead of a `MouseEvent` param there is a `mouseWheelValue` property.
 - `frameRate()` is now a setter on `frameRate` property.
-- `mousePressed()` is now `mousePressedEvt()`.
-- The keyboard handling is a bit goofed up so I added new properties `alt`, `ctrl`, `shift` which can be used
-with `key` value instead of deciphering keyCode. keyTyped() is not implemented.
+- `mousePressed` and `keyPressed` properties are now `mousePressedP` and `keyPressedP`.
+- Windows steals TAB, RETURN, ESC, and the arrow keys so currently not implemented in keyboard input handling.
 
 
 # Constants
 ```c#
 Math: QUARTER_PI, HALF_PI, PI, TWO_PI, TAU
 Mouse, keys: LEFT, UP, RIGHT, DOWN, CENTER
-Keys: BACKSPACE, TAB, ENTER, RETURN, ESC, DELETE, CODED
+Keys: BACKSPACE, TAB, ENTER, RETURN, ESC, DELETE, CODED, ALT, CTRL, SHIFT
 Arc styles: OPEN, CHORD, PIE
 Alignment: BASELINE, TOP, BOTTOM
 Drawing defs: CORNER, CORNERS, RADIUS, SQUARE, ROUND, PROJECT, MITER, BEVEL
@@ -150,8 +149,8 @@ int mouseButton
 virtual void mouseClicked() 
 virtual void mouseDragged() 
 virtual void mouseMoved() 
-bool mousePressed 
-virtual void mousePressedEvt() 
+bool mousePressedP 
+virtual void mousePressed() 
 virtual void mouseReleased() 
 virtual void mouseWheel() 
 int mouseWheelValue 
@@ -163,13 +162,12 @@ int pMouseY
 
 # Input - Keyboard
 ```c#
-bool alt 
-bool ctrl 
 char key 
-int keyCode 
+int keyCode
 virtual void keyPressed() 
 virtual void keyReleased() 
-bool shift 
+virtual void keyTyped() 
+bool keyTypedP
 ```
 
 # Input - Files
