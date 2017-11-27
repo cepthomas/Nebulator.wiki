@@ -280,10 +280,7 @@ None implemented.
 
 # Image - Pixels
 ```c#
-PImage get(int x, int y, int width, int height)
-color get(int x, int y)
-void set(int x, int y, color pcolor)
-void set(int x, int y, PImage src)
+None implemented.
 ```
 
 # Rendering - Shaders
