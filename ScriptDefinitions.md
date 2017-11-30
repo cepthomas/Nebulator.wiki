@@ -42,6 +42,7 @@ Scale | Notes | Description | Lower tetrachord | Upper tetrachord
 ----- | ----- | ----------- | ---------------- | ----------------
 Acoustic | 1 2 3 #4 5 6 b7 | Acoustic scale | whole tone | minor
 Aeolian | 1 2 b3 4 5 b6 b7 | Aeolian mode or natural minor scale | minor | Phrygian
+NaturalMinor | 1 2 b3 4 5 b6 b7 | Aeolian mode or natural minor scale | minor | Phrygian
 Algerian | 1 2 b3 #4 5 b6 7 | Algerian scale | |
 Altered | 1 b2 b3 b4 b5 b6 b7 | Altered scale | diminished | whole tone
 Augmented | 1 b3 3 5 #5 7 | Augmented scale |

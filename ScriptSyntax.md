@@ -32,9 +32,9 @@ to do timing. Or so it seems to me. There's also a Timing Analyzer component for
 # General
 Double slash `//` is used for comments.  
 
-After a var() or const() has been defined, it can be referenced in subsequent sequences or functions in specific ways.
+After a variable() or constant() has been defined, it can be referenced in subsequent sequences or functions in specific ways.
 
-File, variable, const, etc names cannot have spaces.
+File, variable, constant, etc names cannot have spaces.
 
 The rest of the file consists of various sections in mostly specific order. Note that the compiler is a single pass so
 anything referenced has to be defined previously.
@@ -51,14 +51,14 @@ include(utils.neb);
 All values are integer, typically in the min/max midi value range.
 
 ```c#
-name = const(value)
+name = constant(value)
 ```
 Define an integer constant. Used for time definitions, default values (e.g. volume), etc.
 - name: Used as reference in subsequent sections.
 - value: The constant value.
 
 ```c#
-name = var(value)
+name = variable(value)
 ```
 Define a variable. Used for dynamic things like midi control, note number, UI color, etc.
 - name: Used as reference in subsequent sections.
@@ -71,7 +71,7 @@ Define a midi input.
 - name: Used as reference in subsequent sections.
 - channel: Midi channel number.
 - controller: The midi controller - integer or value from [ScriptDefinitions](ScriptDefinitions).
-- varname: Defined var.
+- varname: Defined variable.
 
 ```c#
 name = midiout(channel, controller, varname)
@@ -80,16 +80,16 @@ Define a midi output.
 - name: Used as reference in subsequent sections.
 - channel: Midi channel number.
 - controller: The midi controller - integer or value from [ScriptDefinitions](ScriptDefinitions).
-- varname: Defined var.
+- varname: Defined variable.
 
 ```c#
 name = lever(min, max, varname)
 ```
-Define a lever. Levers are UI controls that appear in the left pane and can control vars.
+Define a lever. Levers are UI controls that appear in the left pane and can control variables.
 - name: Used as reference in subsequent sections.
 - min: Minimum integer value.
 - max: Maximum integer value.
-- varname: Defined var.
+- varname: Defined variable.
 
 
 # Music Sequence Definitions
@@ -100,15 +100,15 @@ A neb track is associated with a midi channel. It contains all loops defined aft
 the next non-loop() statement.
 - name: Track name.
 - channel: Midi channel number to play on.
-- wobvol: Amount to vary volume by - integer or const. Optional.
-- wobtime1/2: Amount to vary time by (before/after) - integer or const. Optional. Note - a bit wobbly still...
+- wobvol: Amount to vary volume by - integer or constant. Optional.
+- wobtime1/2: Amount to vary time by (before/after) - integer or constant. Optional. Note - a bit wobbly still...
 
 ```c#
-name = seq(lenticks)
+name = sequence(lenticks)
 ```
 Sequence definition. A sequence contains all notes defined after it until the next non-note() statement.
 - name: Sequence name.
-- lenticks: Overall length in Ticks - integer or const.
+- lenticks: Overall length in Ticks - integer or constant.
 
 ```c#
 note(when, which, volume, dur)
@@ -121,15 +121,15 @@ Note definition.
     - SideStick - Drum name from [ScriptDefinitions](ScriptDefinitions).
     - 57 - Midi note number.
     - x---x---x---x--- - a pattern of on (x) or not on (-) in sixteenth notes. Useful for drums.
-- volume: Note volume - integer or const.
+- volume: Note volume - integer or constant.
 - dur: Optional duration in Tick.Tock format e.g. 2.08. Drums don't use duration.
 
 ```c#
 loop(starttick, endtick, seqname)
 ```
-A loop is one instance of a seq. A loop is played continuously in the track until endtick is reached.
-- starttick: When to start the loop - integer or const.
-- endtick: When to stop the loop - integer or const.
+A loop is one instance of a sequence. A loop is played continuously in the track until endtick is reached.
+- starttick: When to start the loop - integer or constant.
+- endtick: When to stop the loop - integer or constant.
 - seqname: Which sequence to play.
 
 
@@ -140,9 +140,9 @@ and compiles the whole mess in memory where it executes.
 
 See [ScriptApiNeb](ScriptApiNeb) and [ScriptApiUi](ScriptApiUi) for all supported functions and the example files.  
 
-One oddity is handlers for value changes by defined vars. For instance:
+One oddity is handlers for value changes by defined variables. For instance:
 ```c#
-var(MODN, 0);
+variable(MODN, 0);
 lever(-10, 10, MODN);
 
 // This gets called when MODN changes.

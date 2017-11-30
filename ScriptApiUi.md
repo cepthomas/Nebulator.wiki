@@ -188,8 +188,8 @@ int year()
 
 # Output - Text Area
 ```c#
-void print(params object[] vars) 
-void println(params object[] vars) 
+void print(params object[] args) 
+void println(params object[] args) 
 ```
 
 # Output - Image
