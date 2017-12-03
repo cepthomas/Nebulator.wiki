@@ -9,6 +9,7 @@ It should be fairly easy to port simple Processing scripts using this guidance:
 - `import` is not supported. If you have multiple files, you can probably use `include()`.
 - Floats need to be like `1.23f` or `44`. Values like `3.8` won't work as the .NET default is double.
 - Change `boolean` type to `bool`.
+- Things like Array.length need to be changed to C# style: Array.Length.
 - Change overridden functions like `void setup()` to `public override void setup()`.
 - Functions with the same name as intrinsic types need `@` e.g. `@int()`.
 - `mouseWheel()` is different - instead of a `MouseEvent` param there is a `mouseWheelValue` property.
@@ -352,7 +353,9 @@ float tan(float angle)
 # Math - Random
 ```c#
 float random(float max) 
-float random(float min, float max) 
+float random(float min, float max)
+int random(int max) // added
+int random(int min, int max) // added
 float randomGaussian() 
 void randomSeed(int seed) 
 ```

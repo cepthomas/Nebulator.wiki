@@ -81,3 +81,11 @@ Send a sequence at a specified time.
   - track: Track to send it on - from a Track definition.
   - seq: Which defined Sequence to send.
   - tick: Optional Tick to start at. If not used defaults to now.
+
+```c#
+int[] getScaleNotes(string scale, string key)
+```
+Get an array of scale notes.
+  - scale: One of the named scales from ScriptDefinitions.md.
+  - key: Note name and octave.
+  - returns: Array of notes or empty if invalid.
