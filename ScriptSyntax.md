@@ -6,9 +6,9 @@ See the Examples directory for material while perusing this.
 
 File | Description
 ---- | -----------
-example1.neb | Source file showing example of static sequence and loop definitions, and creating notes by script functions.
+example.neb | Source file showing example of static sequence and loop definitions, and creating notes by script functions.
 utils.neb | Example of a library file.
-example1.nebp | Storage for dynamic stuff. This is created and managed by the application and not generally manually edited.
+example.nebp | Storage for dynamic stuff. This is created and managed by the application and not generally manually edited.
 temp\*.cs | Generated C# files which are compiled and executed.
 example.mp3 | A bit of some generated sound (not music!) using my DAW with good instruments and lots of reverb. I like lots of reverb.
 
