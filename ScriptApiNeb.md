@@ -14,7 +14,7 @@ Called every Tock.
 ```c#
 int tocksPerTick
 ```
-Tock subdivision. Currently fixed at 96. Read only.
+Tock subdivision. Currently fixed at 64. Read only.
 
 ```c#
 int tick

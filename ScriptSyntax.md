@@ -15,7 +15,7 @@ example.mp3 | A bit of some generated sound (not music!) using my DAW with good 
 # Time
 Nebulator does not use traditional music time but rather a simple representation like 0.29, 28.71, 1.1/2, 19.3/16, etc.
 This is referred to as Tick.Tock. Tick sort of corresponds to a beat (or whatever you mean it to be)
-and Tock is 1/96 of a Tick. This does fight a bit with the midi notion of a tick but I like the poetry of it.
+and Tock is 1/64 of a Tick. This does fight a bit with the midi notion of a tick but I like the poetry of it.
 Also contrary to tradition, the time values are all 0-based. This all makes sense to a software engineer.
 
 Previous incarnations used a floating point number instead of the Time class but this caused some annoying
