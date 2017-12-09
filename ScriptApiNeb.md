@@ -14,7 +14,12 @@ Called every Tock.
 ```c#
 int tocksPerTick
 ```
-Tock subdivision. Currently fixed at 64. Read only.
+Tock subdivision. Currently fixed at 96. Read only.
+
+```c#
+Time stepTime
+```
+Current Nebulator step time object. Read only.
 
 ```c#
 int tick
@@ -25,6 +30,11 @@ Current Nebulator Tick. Read only.
 int tock
 ```
 Current Nebulator Tock. Read only.
+
+```c#
+float now
+```
+Seconds since playing started. Read only.
 
 ```c#
 bool playing
@@ -41,6 +51,10 @@ int volume
 ```
 Nebulator master volume - midi velocity. Read/write.
 
+```c#
+bool winGm
+```
+Indicates using internal synth.
 
 # Nebulator Functions
 ```c#
