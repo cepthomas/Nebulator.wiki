@@ -50,7 +50,7 @@ A simple include mechanism is supplied in lieu of the Processing import. It's pr
 no wildcard support. Tries absolute path first, then relative to current. It needs to be specified before contents 
 are referenced. If one were to get grandiose, a true import could be implemented.
 ```c#
-include(utils.neb);
+include utils.neb
 ```
 
 # Variable and Constant Definitions
@@ -64,14 +64,14 @@ Define an integer constant. Used for time definitions, default values (e.g. volu
 - value: The constant value.
 
 ```c#
-name = variable(value)
+variable name value
 ```
 Define a variable. Used for dynamic things like midi control, note number, UI color, etc.
 - name: Used as reference in subsequent sections.
 - value: The initial integer value.
 
 ```c#
-name = midiin(channel, controller, varname)
+midictlin name channel controller varname
 ```
 Define a midi input.
 - name: Used as reference in subsequent sections.
@@ -80,7 +80,7 @@ Define a midi input.
 - varname: Defined variable.
 
 ```c#
-name = midiout(channel, controller, varname)
+midictlout name channel controller varname
 ```
 Define a midi output.
 - name: Used as reference in subsequent sections.
@@ -89,7 +89,7 @@ Define a midi output.
 - varname: Defined variable.
 
 ```c#
-name = lever(min, max, varname)
+lever name min max varname
 ```
 Define a lever. Levers are UI controls that appear in the left pane and can control variables.
 - name: Used as reference in subsequent sections.
@@ -97,46 +97,38 @@ Define a lever. Levers are UI controls that appear in the left pane and can cont
 - max: Maximum integer value.
 - varname: Defined variable.
 
-
-# Music Sequence Definitions
+# Track Definitions
 ```c#
-name = track(channel, wobvol, wobtime1, wobtime2)
+track name channel wobvol wobtime1 wobtime2
 ```
-A neb track is associated with a midi channel. It contains all loops defined after it until
-the next non-loop() statement.
+A neb track is associated with a midi channel.
 - name: Track name.
 - channel: Midi channel number to play on.
 - wobvol: Amount to vary volume by - integer or constant. Optional.
 - wobtime1/2: Amount to vary time by (before/after) - integer or constant. Optional. Note - a bit wobbly still...
 
+# Sequence Definitions
 ```c#
-name = sequence(lenticks)
+sequence name lenticks
 ```
-Sequence definition. A sequence contains all notes defined after it until the next non-note() statement.
+Sequence definition. A sequence contains all elements defined after it until an empty line.
 - name: Sequence name.
 - lenticks: Overall length in Ticks - integer or constant.
 
 ```c#
-note(when, which, volume, dur)
+when which volume dur
 ```
-Note definition.
-- when: When to play the note in the sequence, in Tick.Tock format.
-- which: Note definition can take several forms:
+Sequence element definition.
+- when: When to play the element in the sequence, in Tick.Tock format.
+- which: Element definition can take several forms:
     - F.4 - Named note with octave.
     - F.4.dim7 - Named chord from [ScriptDefinitions](ScriptDefinitions) or user settings.
     - SideStick - Drum name from [ScriptDefinitions](ScriptDefinitions).
     - 57 - Midi note number.
     - x---x---x---x--- - a pattern of on (x) or not on (-) in sixteenth notes. Useful for drums.
+    - Name of a defined function - executed at the time.
 - volume: Note volume - integer or constant.
-- dur: Optional duration in Tick.Tock format e.g. 2.08. Drums don't use duration.
-
-```c#
-loop(starttick, endtick, seqname)
-```
-A loop is one instance of a sequence. A loop is played continuously in the track until endtick is reached.
-- starttick: When to start the loop - integer or constant.
-- endtick: When to stop the loop - integer or constant.
-- seqname: Which sequence to play.
+- dur: Optional duration in Tick.Tock format e.g. 2.08. Drums and functions don't use duration.
 
 
 # Script Functions
@@ -148,12 +140,12 @@ See [ScriptApiNeb](ScriptApiNeb) and [ScriptApiUi](ScriptApiUi) for all supporte
 
 One oddity is handlers for value changes by defined variables. For instance:
 ```c#
-variable(MODN, 0);
-lever(-10, 10, MODN);
+variable MODN 0;
+lever -10 10 MODN;
 
 // This gets called when MODN changes.
 public void On_MODN()
 {
-    print("MODN changed to {0}", MODN);
+    println("MODN changed to", MODN);
 }
 ```

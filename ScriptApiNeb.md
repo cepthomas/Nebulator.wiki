@@ -89,12 +89,11 @@ Modify all notes on the track.
   - val: +- notes.
 
 ```c#
-void playSequence(track, seq, tick)
+void playSequence(track, seq)
 ```
-Send a sequence at a specified time.
+Send a sequence immediately.
   - track: Track to send it on - from a Track definition.
   - seq: Which defined Sequence to send.
-  - tick: Optional Tick to start at. If not used defaults to now.
 
 ```c#
 int[] getScaleNotes(string scale, string key)
