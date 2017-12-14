@@ -53,7 +53,7 @@ are referenced. If one were to get grandiose, a true import could be implemented
 include utils.neb
 ```
 
-# Variable and Constant Definitions
+# Static Definitions
 All values are integer, typically in the min/max midi value range.
 
 ```c#
@@ -97,7 +97,6 @@ Define a lever. Levers are UI controls that appear in the left pane and can cont
 - max: Maximum integer value.
 - varname: Defined variable.
 
-# Track Definitions
 ```c#
 track name channel wobvol wobtime1 wobtime2
 ```
@@ -108,6 +107,28 @@ A neb track is associated with a midi channel.
 - wobtime1/2: Amount to vary time by (before/after) - integer or constant. Optional. Note - a bit wobbly still...
 
 # Sequence Definitions
+
+section PART1 WHEN1 WHEN2 // 32
+KEYS   KEYS_VERSE1   KEYS_VERSE1
+DRUMS  DRUMS_VERSE   DRUMS_VERSE   DRUMS_VERSE   DRUMS_VERSE 
+BASS   BASS_VERSE    BASS_VERSE    BASS_VERSE    BASS_VERSE
+
+
+```c#
+section name start lenticks
+```
+Section definition. A section contains all sequences defined after it until an empty line.
+- name: Sequence name.
+- start: Which tick to start playing the sequences.
+- lenticks: Overall length in Ticks - integer or constant.
+
+```c#
+track sequence1, sequence2, ....
+```
+The sequences to be played in the section.
+  - track: Name of the pertinent track.
+  - seqquence(s): Names of the sequences to play.
+
 ```c#
 sequence name lenticks
 ```
