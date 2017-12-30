@@ -64,7 +64,7 @@ Send a midi note immediately. Respects solo/mute. Adds a note off to play aftr d
   - track: Track to send it on - from a track definition.
   - note: See note in [ScriptSyntax](ScriptSyntax). Named notes and chords need double quotes.
   - vol: Note volume. If 0, sends NoteOff instead.
-  - dur: How long it lasts in Tick.Tock representation. If 0.0 doesn't add a subsequent NoteOff so the script can control it directly.
+  - dur: How long it lasts in Tick.Tock or Time object representation. If 0.0 doesn't add a subsequent NoteOff so the script can control it directly.
 
 ```c#
 void sendMidiController(track, ctl, val)
