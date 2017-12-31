@@ -142,8 +142,8 @@ when which volume dur
 Sequence element definition.
 - when: When to play the element in the sequence, in Tick.Tock format.
 - which: Element definition can take several forms:
-    - F.4 - Named note with octave.
-    - F.4.dim7 - Named chord from [ScriptDefinitions](ScriptDefinitions) or user settings.
+    - F4 - Named note with octave.
+    - F4.dim7 - Named chord from [ScriptDefinitions](ScriptDefinitions) or user settings.
     - SideStick - Drum name from [ScriptDefinitions](ScriptDefinitions).
     - 57 - Midi note number.
     - x---x---x---x--- - a pattern of on (x) or not on (-) in sixteenth notes. Useful for drums.
