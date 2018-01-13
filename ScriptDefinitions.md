@@ -13,15 +13,15 @@ M7 | 1 3 5 7 | Named after the major 7th interval between root and 7th major sca
 m7 | 1 b3 5 b7 | 
 6 | 1 3 5 6 | Major chord with 6th major scale note added.
 m6 | 1 b3 5 6 | Minor chord with 6th major scale note added.
-dim | 1 b3 b5 | 
-dim7 | 1 b3 b5 bb7 |
+o | 1 b3 b5 | Diminished.
+o7 | 1 b3 b5 bb7 | Diminished added 7.
 m7b5 | 1 b3 b5 b7 | Also called minor 7b5.
-aug | 1 3 #5 | 
++ | 1 3 #5 | Augmented.
 7#5 | 1 3 #5 b7 | 
 9 | 1 3 5 b7 9 | 
 7#9 | 1 3 5 b7 #9 | The 'Hendrix' chord.
 M9 | 1 3 5 7 9 | 
-Madd9 | 1 3 5 9 | Chords extended beyond the octave are called 'added' when the 7th is not present.
+Madd9 | 1 3 5 9 | Chords extended beyond the octave are called added when the 7th is not present.
 m9 | 1 b3 5 b7 9 | 
 madd9 | 1 b3 5 9 | 
 11 | 1 3 5 b7 9 11 | The 3rd is often omitted to avoid a clash with the 11th.
