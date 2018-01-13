@@ -8,7 +8,7 @@
 - Settings and log are in C:\Users\<user>\AppData\Local\Nebulator.
 
 # Editing
-Rather than spending the effort on a built-in editor, I figured it would be easier
+Rather than spending the effort on a built-in script editor, I figured it would be easier
 for you to use your favorite external text editor. Nebulator will watch for changes
 you make and indicate that recompile is needed.  
 

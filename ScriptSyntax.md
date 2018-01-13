@@ -147,7 +147,7 @@ Sequence element definition.
     - SideStick - Drum name from [ScriptDefinitions](ScriptDefinitions).
     - 57 - Midi note number.
     - x---x---x---x--- - a pattern of on (x) or not on (-) in sixteenth notes. Useful for drums.
-    - Name of a defined function - executed at the time.
+    - Name of a defined function - executed at when.
 - volume: Note volume - integer or constant.
 - dur: Optional duration in Tick.Tock format e.g. 2.08. Drums and functions don't use duration.
 
