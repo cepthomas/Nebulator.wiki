@@ -16,7 +16,7 @@ m6 | 1 b3 5 6 | Minor chord with 6th major scale note added.
 o | 1 b3 b5 | Diminished.
 o7 | 1 b3 b5 bb7 | Diminished added 7.
 m7b5 | 1 b3 b5 b7 | Also called minor 7b5.
-+ | 1 3 #5 | Augmented.
+\+ | 1 3 #5 | Augmented.
 7#5 | 1 3 #5 b7 | 
 9 | 1 3 5 b7 9 | 
 7#9 | 1 3 5 b7 #9 | The 'Hendrix' chord.

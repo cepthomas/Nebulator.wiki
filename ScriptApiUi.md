@@ -6,7 +6,7 @@ Note that a lot of these have not been properly tested. Eventually there may be 
 
 # Porting Processing Scripts
 It should be fairly easy to port simple Processing scripts using this guidance:
-- `import` is not supported. If you have multiple files, you can probably use `include()`.
+- `import` is not supported. If you have multiple files, you can probably use `include`.
 - Floats need to be like `1.23f` or `44`. Values like `3.8` won't work as the .NET default is double.
 - Change `boolean` type to `bool`.
 - Things like Array.length need to be changed to C# style: Array.Length.

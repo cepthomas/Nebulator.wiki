@@ -60,7 +60,7 @@ Indicates using internal synth.
 ```c#
 void sendMidiNote(track, note, vol, dur)
 ```
-Send a midi note immediately. Respects solo/mute. Adds a note off to play aftr dur time.
+Send a midi note immediately. Respects solo/mute. Adds a note off to play after dur time.
   - track: Track to send it on - from a track definition.
   - note: See note in [ScriptSyntax](ScriptSyntax). Named notes and chords need double quotes.
   - vol: Note volume. If 0, sends NoteOff instead.

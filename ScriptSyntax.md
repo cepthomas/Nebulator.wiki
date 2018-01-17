@@ -1,5 +1,5 @@
 
-Syntax for Nebulator scripts. It's very C#-like. In fact it is C#, without classes (though you could...)
+Syntax for Nebulator scripts. It's very C#-like.
 
 # The Files
 See the Examples directory for material while perusing this.
@@ -24,12 +24,13 @@ Also contrary to tradition, the time values are all 0-based. This all makes sens
 
 Previous incarnations used a floating point number instead of the Time class but this caused some annoying
 edge conditions. The Time resolution was increased to hundredths which gives us e.g. 6.25 msec resolution
-at a speed of 100. From the interwebs: `Generally 96 PPQ is sufficient to capture enough temporal variation. 
-However, some musicians like to work with PPQs around 960 or more.` And for measurements of real drummers:
-`Gaussian distribution with a mean value 157 ms and a standard deviation of 8.7 ms.` The wobbler uses 3SD which is 25 msec.
-So, the overall precision is not ideal but still should be usable.
+at a speed of 100. From the interwebs:  
+`Generally 96 PPQ is sufficient to capture enough temporal variation. However, some musicians like to work with PPQs around 960 or more.`  
+And for measurements of real drummers:  
+`Gaussian distribution with a mean value 157 ms and a standard deviation of 8.7 ms.`  
+The wobbler uses 3SD which is 25 msec. So, the overall precision is not ideal but still should be usable.
 
-Some pieces work better with absolute time so scripts have access to a now property that supplies the number
+Some pieces work better with absolute time so scripts have access to a `now` property that supplies the number
 of seconds since the start button was pressed.
 
 Midi timing uses the Win multimedia timer. There are some inherent problems with the .NET implementations that
@@ -108,13 +109,6 @@ A neb track is associated with a midi channel.
 - wobtime1/2: Amount to vary time by (before/after) - integer or constant. Optional. Note - a bit wobbly still...
 
 # Sequence Definitions
-
-section PART1 WHEN1 WHEN2 // 32
-KEYS   KEYS_VERSE1   KEYS_VERSE1
-DRUMS  DRUMS_VERSE   DRUMS_VERSE   DRUMS_VERSE   DRUMS_VERSE 
-BASS   BASS_VERSE    BASS_VERSE    BASS_VERSE    BASS_VERSE
-
-
 ```c#
 section name start lenticks
 ```
@@ -173,7 +167,7 @@ public void On_MODN()
 ```
 
 # Script Classes
-Classes are supported (see scale.neb) with one caveat. Because of the inherent OOP nature of C#, some hoops had to be jumped through to allow class functions access to script proeperties and functions. It's not pretty but (for now at least) you need to use a qualification `s.`:
+Classes are supported (see scale.neb) with one caveat. Because of the inherent OOP nature of C#, some hoops had to be jumped through to allow class functions access to script properties and functions. It's not pretty but (for now at least) you need to use a qualification `s.`:
 ```c#
 class klass
 {
