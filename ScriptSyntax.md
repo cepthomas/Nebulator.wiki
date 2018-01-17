@@ -9,7 +9,8 @@ File | Description
 example.neb | Source file showing example of static sequence and loop definitions, and creating notes by script functions.
 airport.neb | A take on Eno's Music for Airports - ported from github.com/teropa/musicforairports.js.
 lsys.neb | Fooling around with L-System graphics. No sound yet.
-utils.neb | Example of a library file.
+utils.neb | Example of a library file for simple functions.
+scale.neb | Example of a library file for class definition.
 *.nebp | Storage for dynamic stuff. This is created and managed by the application and not generally manually edited.
 temp\*.cs | Generated C# files which are compiled and executed.
 example.mp3 | A bit of some generated sound (not music!) using my DAW with good instruments and lots of reverb. I like lots of reverb.
@@ -159,7 +160,7 @@ and compiles the whole mess in memory where it executes.
 
 See [ScriptApiNeb](ScriptApiNeb) and [ScriptApiUi](ScriptApiUi) for all supported functions and the example files.  
 
-One oddity is handlers for value changes by defined variables. For instance:
+One oddity is handlers for defined variable value changes. For instance:
 ```c#
 variable MODN 0;
 lever -10 10 MODN;
@@ -169,4 +170,15 @@ public void On_MODN()
 {
     println("MODN changed to", MODN);
 }
+```
+
+# Script Classes
+Classes are supported (see scale.neb) with one caveat. Because of the inherent OOP nature of C#, some hoops had to be jumped through to allow class functions access to script proeperties and functions. It's not pretty but (for now at least) you need to use a qualification `s.`:
+```c#
+class klass
+{
+    public void DoIt(int val)
+    {
+        s.println("DoIt got:", val);
+    }
 ```
