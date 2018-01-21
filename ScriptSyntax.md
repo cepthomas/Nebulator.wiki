@@ -167,7 +167,7 @@ public void On_MODN()
 ```
 
 # Script Classes
-Classes are supported (see scale.neb) with one caveat. Because of the inherent OOP nature of C#, some hoops had to be jumped through to allow class functions access to script properties and functions. It's not pretty but (for now at least) you need to use a qualification `s.`:
+Classes are supported (see scale.neb) with one caveat. Because of the design of C# (unlike java/processing), some hoops had to be jumped through to allow defined classes access to script properties and functions. It's not ideal but (for now at least) you need to use a qualification `s.`:
 ```c#
 class klass
 {
