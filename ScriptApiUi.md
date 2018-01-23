@@ -1,7 +1,7 @@
 Nebulator includes an emulation of a subset of Processing functions. The following sections list the
 supported elements in roughly the same structure as the original reference ([Processing API](https://processing.org/reference/)).  
 There are lots of unimplemented functions and properties, including some of the overloaded flavors.
-If it's not implemented, you get either a compiler error or a runtime NotSupportedException.
+If it's not implemented, you get either a compiler error or a runtime ScriptInvalidFunctionException.
 Note that a lot of these have not been properly tested. Eventually there may be a real unit tester project.
 
 # Porting Processing Scripts
