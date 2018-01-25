@@ -25,6 +25,11 @@ Mouse events occur in the following order:
 - MouseUp
 - MouseLeave
 
+Also this sequence?
+- MouseDown
+- Click
+- MouseClick
+
 # Graphics Processing
 The app uses the builtin GDI+. While it is a bit primitive it seems to work ok for now.
 I messed with SharpDx and OpenTk and WPF but didn't see a really significant boost. Probably my
