@@ -1,7 +1,7 @@
 Nebulator includes an emulation of a subset of Processing functions. The following sections list the
 supported elements in roughly the same structure as the original reference ([Processing API](https://processing.org/reference/)).  
 There are lots of unimplemented functions and properties, including some of the overloaded flavors.
-If it's not implemented, you get either a compiler error or a runtime ScriptInvalidFunctionException.
+If it's not implemented, you get either a compiler error or a runtime ScriptNotImplementedException.
 Note that a lot of these have not been properly tested. Eventually there may be a real unit tester project.
 
 # Porting Processing Scripts
@@ -9,12 +9,13 @@ It should be fairly easy to port simple Processing scripts using this guidance:
 - `import` is not supported. If you have multiple files, you can probably use `include`.
 - Floats need to be like `1.23f` or `44`. Values like `3.8` won't work as the .NET default is double.
 - Change `boolean` type to `bool`.
-- Things like `Array.length` need to be changed to C# style: `Array.Length`.
+- Array length etc to Length. Also [][] needs to be [,].
 - Change overridden functions like `void setup()` to `public override void setup()`.
 - Functions with the same name as intrinsic types need `@` e.g. `@int()`.
 - `mouseWheel()` is different - instead of a `MouseEvent` param there is a `mouseWheelValue` property.
 - `frameRate()` is now a setter on `frameRate` property.
-- `mousePressed` and `keyPressed` properties are now `mousePressedP` and `keyPressedP`.
+- `mousePressed` and `keyPressed` properties are now `mousePressedP` and `keyPressedP` because of conflict with functions of the same name.
+- text() doesn't support wrapping (now).
 - Windows steals TAB, RETURN, ESC, and the arrow keys so currently not implemented in keyboard input handling.
 
 
@@ -26,8 +27,9 @@ Keys: BACKSPACE, TAB, ENTER, RETURN, ESC, DELETE, CODED, ALT, CTRL, SHIFT
 Arc styles: OPEN, CHORD, PIE
 Alignment: BASELINE, TOP, BOTTOM
 Drawing defs: CORNER, CORNERS, RADIUS, SQUARE, ROUND, PROJECT, MITER, BEVEL
-Color mode: RGB, HSB
+Color mode: RGB, ARGB, HSB, ALPHA
 Cursor types: ARROW, CROSS, TEXT, WAIT, HAND, MOVE
+Misc items: CLOSE
 ```
 
 # Classes
@@ -50,10 +52,10 @@ int width
 int height
 PImage(string fname)
 Bitmap image()
-color getPixel(int x, int y)
-PImage getSubImage(int x, int y, int width, int height)
-void setArea(int x, int y, color color)
-void setArea(int x, int y, PImage img)
+color get(int x, int y)
+PImage get(int x, int y, int width, int height)
+void set(int x, int y, color color)
+void set(int x, int y, PImage img)
 void resize(int width, int height)
 
 // Added for Nebulator:
