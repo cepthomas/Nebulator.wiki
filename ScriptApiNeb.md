@@ -96,6 +96,13 @@ Send a sequence immediately.
   - seq: Which defined Sequence to send.
 
 ```c#
+int[] getNotes(string note)
+```
+Convert the argument into numbered notes.
+  - note: String note as in [ScriptSyntax](ScriptSyntax). Need double quotes.
+  - returns: Array of notes or empty if invalid.
+
+```c#
 int[] getScaleNotes(string scale, string key)
 ```
 Get an array of scale notes.
