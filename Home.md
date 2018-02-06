@@ -1,8 +1,8 @@
 
 # Usage
 - Currently this runs only in VS2017, using all the goodness of C#7. No installer yet, it's a build-it-yerself for now. Eventually a Wix project and/or nuget package will be created.
-- Left pane is the UI input/output.
-- Right pane is log and midi tracing. Note that midi tracing has an impact on performance so use it only when necessary.
+- Left/top pane is the UI input/output.
+- Right/bottom pane is log and midi tracing. Note that midi tracing has an impact on performance so use it only when necessary.
 - Main toolbar has global transport control.
 - Basically open a .neb file, press compile, then run.
 - Settings and log are in C:\Users\<user>\AppData\Local\Nebulator.
@@ -13,7 +13,7 @@ See the Examples directory for material while perusing this.
 File | Description
 ---- | -----------
 example.neb | Source file showing example of static sequence and loop definitions, and creating notes by script functions.
-airport.neb | A take on Eno's Music for Airports - ported from github.com/teropa/musicforairports.js.
+airport.neb | My take on Eno's Music for Airports - ported from github.com/teropa/musicforairports.js.
 utils.neb | Example of a library file for simple functions.
 *.nebp | Storage for dynamic stuff. This is created and managed by the application and not generally manually edited.
 temp\*.cs | Generated C# files which are compiled and executed.

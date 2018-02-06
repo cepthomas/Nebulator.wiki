@@ -1,7 +1,7 @@
 ## [Home](/cepthomas/Nebulator/wiki)
-
-* [NProcessing doc](https://github.com/cepthomas/NProcessing/wiki)
-* [Script Syntax for Nebulator](ScriptSyntax)
-* [Script API for Nebulator](ScriptApi)
+* [General Script Syntax](ScriptSyntax)
+* [API for Processing](ScriptApiProcessing)
+* [API for Nebulator](ScriptApiNeb)
 * [Script Definitions](ScriptDefinitions)
+* [Porting Processing Scripts](Porting)
 * [Misc Tech Notes](Notes)
