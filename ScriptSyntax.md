@@ -7,7 +7,7 @@ Double slash `//` is used for comments. C style `/* ... */` is not supported.
 Names cannot have spaces.  
 
 # Script Classes
-Classes are supported (see scale.neb) with one caveat. Because of the design of C# (unlike java/Processing), some hoops had to be jumped through to allow defined classes access to script properties and functions. It's not ideal but (for now at least) you need to use a qualification `s.`:
+Classes are supported (see utils.neb) with one caveat. Because of the design of C# (unlike java/Processing), some hoops had to be jumped through to allow defined classes access to script properties and functions. It's not ideal but (for now at least) you need to use a qualification `s.`:
 ```c#
 class klass
 {
@@ -28,7 +28,7 @@ include utils.neb
 ```
 
 ## Nebulator Definitions
-If you are using the [Nebulator Functions](ScriptApiNeb) add them here. If it is just a simple Processing script, this is not required.
+If you are using [Nebulator Functions](ScriptApiNeb) add them here. If it is just a simple Processing script, this is not required.
 
 ## Script Functions
 Script functions are very C#-like because essentially it is C# (without OO requirements). The compiler adds in the surrounding boilerplate and compiles the whole mess in memory where it executes.

@@ -1,5 +1,5 @@
 
-Definitions for use in Nebulator scripts.
+Definitions for use in some Nebulator script functions.
 
 # Chords
 These are the built-in chords. You can add your own in your user settings.

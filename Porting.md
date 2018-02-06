@@ -7,7 +7,6 @@ It should be fairly easy to port simple Processing scripts using this guidance:
 - Change overridden functions like `void setup()` to `public override void setup()`.
 - Functions with the same name as intrinsic types need `@` e.g. `@int()`.
 - `mouseWheel()` is different - instead of a `MouseEvent` param there is a `mouseWheelValue` property.
-- `frameRate()` is now a setter on `frameRate` property.
 - `mousePressed` and `keyPressed` properties are now `mousePressedP` and `keyPressedP` because of conflict with functions of the same name.
 - text() doesn't support wrapping (for now).
 - Object instantiations need `new` e.g. `color alive = new color(0, 200, 0);`
