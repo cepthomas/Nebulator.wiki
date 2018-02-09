@@ -20,7 +20,7 @@ Misc: CLOSE
 ```
 
 # Classes
-## color
+### color
 ```c#
 color(int r, int g, int b)
 color(int r, int g, int b, int alpha)
@@ -33,7 +33,7 @@ Color NativeColor
 color(Color native)
 ```
 
-## PImage
+### PImage
 ```c#
 int width
 int height
@@ -49,7 +49,7 @@ void resize(int width, int height)
 PImage(Bitmap bm)
 ```
 
-## PFont
+### PFont
 ```c#
 PFont(string name, int size)
 
@@ -83,19 +83,19 @@ int @int(float val)
 string str(object value) 
 ```
 
-## Data - String Functions
+### Data - String Functions
 ```c#
 None implemented.
 ```
 
-## Data - Array Functions
+### Data - Array Functions
 ```c#
 None implemented.
 ```
 
 # Shape
 
-## Shape - 2D Primitives
+### Shape - 2D Primitives
 ```c#
 void arc(float x1, float y1, float x2, float y2, float angle1, float angle2, int style)
 void arc(float x1, float y1, float x2, float y2, float angle1, float angle2)
@@ -107,37 +107,37 @@ void rect(float x1, float y1, float w, float h)
 void triangle(float x1, float y1, float x2, float y2, float x3, float y3)
 ```
 
-## Shape - Curves
+### Shape - Curves
 ```c#
 void bezier(int x1, int y1, int x2, int y2, int x3, int y3, int x4, int y4)
 void curve(int x1, int y1, int x2, int y2, int x3, int y3, int x4, int y4)
 ```
 
-## Shape - 3D Primitives
+### Shape - 3D Primitives
 ```c#
 None implemented.
 ```
 
-## Shape - Attributes
+### Shape - Attributes
 ```c#
 void strokeCap(int style)
 void strokeJoin(int style)
 void strokeWeight(int width) 
 ```
 
-## Shape - Vertex
+### Shape - Vertex
 ```c#
 None implemented.
 ```
 
-## Shape - Loading & Displaying
+### Shape - Loading & Displaying
 ```c#
 None implemented.
 ```
 
 # Input
 
-## Input - Mouse
+### Input - Mouse
 ```c#
 int mouseButton 
 virtual void mouseClicked() 
@@ -154,7 +154,7 @@ int pMouseX
 int pMouseY 
 ```
 
-## Input - Keyboard
+### Input - Keyboard
 ```c#
 char key 
 int keyCode
@@ -164,12 +164,12 @@ virtual void keyTyped()
 bool keyTypedP
 ```
 
-## Input - Files
+### Input - Files
 ```c#
 None implemented.
 ```
 
-## Input - Time & Date
+### Input - Time & Date
 ```c#
 int day() 
 int hour() 
@@ -182,23 +182,23 @@ int year()
 
 # Output
 
-## Output - Text Area
+### Output - Text Area
 ```c#
 void print(params object[] args) 
 void println(params object[] args) 
 ```
 
-## Output - Image
+### Output - Image
 ```c#
 None implemented.
 ```
 
-## Output - Files
+### Output - Files
 ```c#
 None implemented.
 ```
 
-## Output - PrintWriter
+### Output - PrintWriter
 ```c#
 None implemented.
 ```
@@ -220,7 +220,7 @@ None implemented.
 
 # Color
 
-## Color - Setting
+### Color - Setting
 ```c#
 void background(int r, int g, int b, int a)
 void background(int r, int g, int b) 
@@ -250,7 +250,7 @@ void stroke(color pcolor, int a)
 void stroke(string scolor, int a) 
 ```
 
-## Color - Creating & Reading
+### Color - Creating & Reading
 ```c#
 int alpha(color color) 
 int blue(color color) 
@@ -266,19 +266,19 @@ float saturation(color color)
 
 # Image
 
-## Image - Loading & Displaying
+### Image - Loading & Displaying
 ```c#
 void image(PImage img, float x, float y)
 void image(PImage img, float x1, float y1, float x2, float y2)
 PImage loadImage(string filename)
 ```
 
-## Image - Textures
+### Image - Textures
 ```c#
 None implemented.
 ```
 
-## Image - Pixels
+### Image - Pixels
 ```c#
 None implemented.
 ```
@@ -290,21 +290,21 @@ None implemented.
 
 # Typography
 
-## Typography - Loading & Displaying
+### Typography - Loading & Displaying
 ```c#
 PFont createFont(string name, int size)
 void text(string s, float x, float y)
 void textFont(PFont font)
 ```
 
-## Typography - Attributes
+### Typography - Attributes
 ```c#
 void textSize(int pts) 
 int textWidth(string s) 
 int textWidth(char ch) 
 ```
 
-## Typography - Metrics
+### Typography - Metrics
 ```c#
 int textAscent() 
 int textDescent() 
@@ -312,7 +312,7 @@ int textDescent()
 
 # Math
 
-## Math - Calculation
+### Math - Calculation
 ```c#
 int abs(int val) 
 float abs(float val) 
@@ -340,7 +340,7 @@ float sqrt(float val)
 int truncate(float val) 
 ```
 
-## Math - Trigonometry
+### Math - Trigonometry
 ```c#
 float acos(float val) 
 float asin(float val) 
@@ -353,7 +353,7 @@ float sin(float angle)
 float tan(float angle) 
 ```
 
-## Math - Random
+### Math - Random
 ```c#
 float random(float max) 
 float random(float min, float max)
