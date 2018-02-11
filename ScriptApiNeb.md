@@ -142,11 +142,6 @@ float now
 Seconds since playing started. Read only.
 
 ```c#
-bool playing
-```
-Neb step clock is running. Read only.
-
-```c#
 float speed
 ```
 Nebulator speed in Ticks per minute - roughly equivalent to BPM. Read/write.
