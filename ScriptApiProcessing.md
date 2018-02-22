@@ -184,8 +184,9 @@ int year()
 
 ### Output - Text Area
 ```c#
-void print(params object[] args) 
-void println(params object[] args) 
+void print(params object[] args)
+void println(params object[] args)
+void printArray(params object[] what)
 ```
 
 ### Output - Image

@@ -38,3 +38,7 @@ MouseDown sequence looks like this:
 - Click
 - MouseClick
 - MouseUp
+
+# Visual Studio
+- VS2017 occasionally exhibits some bizarre behavior doing debug. Per the interwebs, disabling the Diagnostic Tools option in the debug settings appears to help.
+- Disable these warnings: IDE1006, CS1591.

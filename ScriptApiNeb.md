@@ -117,9 +117,9 @@ The rest of this section defines Processing compatible functionality that you ca
 ### Properties
 
 ```c#
-int tocksPerTick
+bool playing
 ```
-Tock subdivision. Currently fixed at 96. Read only.
+Indicates that sound is playing. Read only.
 
 ```c#
 Time stepTime
@@ -155,6 +155,11 @@ Nebulator master volume - midi velocity. Read/write.
 bool winGm
 ```
 Indicates using internal synth.
+
+```c#
+int tocksPerTick
+```
+Tock subdivision. Currently fixed at 96. Read only.
 
 
 ### Callback Functions 
