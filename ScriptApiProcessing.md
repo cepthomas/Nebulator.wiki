@@ -1,7 +1,7 @@
 
 The following sections list the supported elements in roughly the same structure as the [Processing API](https://processing.org/reference/).  
 
-There are lots of unimplemented functions and properties, including some of the overloaded flavors. If it's not implemented, you get either a compiler error or a runtime ScriptNotImplementedException. Note that this may not be completely accurate so do confirm with the code.  
+There are lots of unimplemented functions and properties, including some of the overloaded flavors. If it's not implemented, you get either a compiler error or a runtime exception. Note that this may not be completely accurate so do confirm with the code.  
 
 Note also that a lot of these have not been properly tested. Eventually there may be a real unit tester project.
 
