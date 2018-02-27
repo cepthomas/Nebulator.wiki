@@ -1,7 +1,7 @@
 
-The following sections list the supported elements in roughly the same structure as the [Processing API](https://processing.org/reference/).  
+The following sections list the supported elements in roughly the same structure as the [Processing API](https://processing.org/reference/). Refer to that document for API specifics.  
 
-There are lots of unimplemented functions and properties, including some of the overloaded flavors. If it's not implemented, you get either a compiler error or a runtime exception. Note that this may not be completely accurate so do confirm with the code.  
+There are lots of unimplemented functions and properties, including some of the overloaded flavors. If it's not implemented, you get either a compiler error or a runtime warning.  
 
 Note also that a lot of these have not been properly tested. Eventually there may be a real unit tester project.
 
@@ -85,7 +85,12 @@ string str(object value)
 
 ### Data - String Functions
 ```c#
-None implemented.
+string join(string[] list, char separator)
+string[] split(string value, char delim)
+string[] split(string value, string delim)
+string[] splitTokens(string value, string delim)
+string trim(string str)
+string[] trim(string[] array)
 ```
 
 ### Data - Array Functions
@@ -166,7 +171,7 @@ bool keyTypedP
 
 ### Input - Files
 ```c#
-None implemented.
+string[] loadStrings(string filename)
 ```
 
 ### Input - Time & Date

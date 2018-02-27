@@ -2,7 +2,7 @@
 Definitions for use in some Nebulator script functions.
 
 # Chords
-These are the built-in chords. You can add your own in your user settings.
+These are the built-in chords. You can add your own in your script.
 
 Chord | Notes | Description
 ----- | ----- | -----------
@@ -36,7 +36,7 @@ sus2 | 1 2 5 | Sometimes considered as an inverted sus4 (GCD).
 5 | 1 5 | Power chord.
 
 # Scales
-These are the built-in scales. You can add your own in your user settings.
+These are the built-in scales. You can add your own in your script.
 
 Scale | Notes | Description | Lower tetrachord | Upper tetrachord
 ----- | ----- | ----------- | ---------------- | ----------------

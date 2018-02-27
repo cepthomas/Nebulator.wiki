@@ -1,7 +1,9 @@
 
 Support for Nebulator functionality. It's modelled after the Processing API.
 
-# Time
+# Nebulator Specific
+
+## Time
 Before delving into the rest, some explanation of Nebulator time is needed. Nebulator does not use traditional music time but rather a simple representation like 0.29, 28.71, 1.1/2, 19.3/16, etc. This is referred to as Tick.Tock. Tick sort of corresponds to a beat (or whatever you mean it to be) and Tock is 1/96 of a Tick. This does fight a bit with the midi notion of a tick but I like the poetry of it. Also contrary to tradition, the time values are all 0-based. This all makes sense to a software engineer.
 
 Previous incarnations used a floating point number instead of the Time class but this caused some annoying edge conditions. The Time resolution was increased to hundredths which gives us e.g. 6.25 msec resolution at a speed of 100. From the interwebs:  
@@ -13,6 +15,15 @@ The wobbler uses 3SD which is 25 msec. So, the overall precision is not ideal bu
 Some pieces work better with absolute time so scripts have access to a `now` property that supplies the number of seconds since the start button was pressed.
 
 Midi timing uses the Win multimedia timer. There are some inherent problems with the .NET implementations that use simple interop. The NebTimer tightens the errors considerably without compromising by using a whole core to do timing. Or so it seems to me. There's also a Timing Analyzer component for general purpose use.
+
+## Notes
+The specification of notes (single, chord tones, scale notes) accomodates several flavors.
+- F4 - Named note with octave.
+- F4.dim7 - Named chord from [ScriptDefinitions](ScriptDefinitions).
+- F4.MY_CHORD - Named chord from a script `notes`.
+- MY_SCALE - Named scale from a script `notes`.
+- SideStick - Drum name from [ScriptDefinitions](ScriptDefinitions).
+- 57 - Midi note number.
 
 
 # Definitions
@@ -35,6 +46,13 @@ variable name value
 Define a variable. Used for dynamic things like midi control, note number, UI color, etc.
 - name: Used as reference in subsequent sections.
 - value: The initial integer value.
+
+```c#
+notes name root note ...
+```
+Define a group of notes for use as a note, or in a chord or scale.
+- root: The base note.
+- note: Optional list of additional [notes](#notes).
 
 ```c#
 midictlin name channel controller varname
@@ -85,8 +103,8 @@ Section definition. A section contains all sequences defined after it until an e
 track sequence1, sequence2, ....
 ```
 The sequences to be played in the section.
-  - track: Name of the pertinent track.
-  - seqquence(s): Names of the sequences to play.
+- track: Name of the pertinent track.
+- sequence(s): Names of the sequences to play.
 
 ```c#
 sequence name lenticks
@@ -101,10 +119,7 @@ when which volume dur
 Sequence element definition.
 - when: When to play the element in the sequence, in Tick.Tock format.
 - which: Element definition can take several forms:
-    - F4 - Named note with octave.
-    - F4.dim7 - Named chord from [ScriptDefinitions](ScriptDefinitions) or user settings.
-    - SideStick - Drum name from [ScriptDefinitions](ScriptDefinitions).
-    - 57 - Midi note number.
+    - One of [Notes](#notes).
     - x---x---x---x--- - a pattern of on (x) or not on (-) in sixteenth notes. Useful for drums.
     - Name of a defined function - executed at when.
 - volume: Note volume - integer or constant.
@@ -115,7 +130,6 @@ Sequence element definition.
 The rest of this section defines Processing compatible functionality that you can use in your script section.
 
 ### Properties
-
 ```c#
 bool playing
 ```
@@ -166,7 +180,7 @@ Tock subdivision. Currently fixed at 96. Read only.
 These can be overridden in the user script.
 
 ```c#
-step()
+virtual void step()
 ```
 Called every Tock.
 
@@ -176,54 +190,54 @@ Called every Tock.
 void sendMidiNote(track, note, vol, dur)
 ```
 Send a midi note immediately. Respects solo/mute. Adds a note off to play after dur time.
-  - track: Track to send it on - from a track definition.
-  - note: See note in [ScriptSyntax](ScriptSyntax). Named notes and chords need double quotes.
-  - vol: Note volume. If 0, sends NoteOff instead.
-  - dur: How long it lasts in Tick.Tock or Time object representation. If 0.0 doesn't add a subsequent NoteOff so the script can control it directly.
+- track: Track to send it on - from a track definition.
+- note: One of [Notes](#notes). Named notes and chords need quotes.
+- vol: Note volume. If 0, sends NoteOff instead.
+- dur: How long it lasts in Tick.Tock or Time object representation. If 0.0 doesn't add a subsequent NoteOff so the script can control it directly.
 
 ```c#
 void sendMidiController(track, ctl, val)
 ```
 Send a midi controller immediately.
-  - track: Track to send it on - from a track definition.
-  - ctl: Controller from [Script Definitions](ScriptDefinitions) or const() or simple integer.
-  - val: Controller value.
+- track: Track to send it on - from a track definition.
+- ctl: Controller from [Script Definitions](ScriptDefinitions) or const() or simple integer.
+- val: Controller value.
 
 ```c#
 void sendPatch(track, patch)
 ```
 Send a midi patch immediately. Really only needed if using the windows GM.
-  - track: Track to send it on - from a track definition.
-  - patch: Instrument from [Script Definitions](ScriptDefinitions) or const() or simple integer.
+- track: Track to send it on - from a track definition.
+- patch: Instrument from [Script Definitions](ScriptDefinitions) or const() or simple integer.
 
 ```c#
 void modulate(track, val)
 ```
 Modify all notes on the track.
-  - track: Which Track to affect - from a Track definition.
-  - val: +- notes.
+- track: Which Track to affect - from a Track definition.
+- val: +- steps.
 
 ```c#
 void playSequence(track, seq)
 ```
 Send a sequence immediately.
-  - track: Track to send it on - from a Track definition.
-  - seq: Which defined Sequence to send.
+- track: Track to send it on - from a Track definition.
+- seq: Which defined Sequence to send.
 
 ```c#
 int[] getNotes(string note)
 ```
 Convert the argument into numbered notes.
-  - note: String note as in [ScriptSyntax](ScriptSyntax). Need double quotes.
-  - returns: Array of notes or empty if invalid.
+- note: One of [Notes](#notes). Needs double quotes.
+- returns: Array of notes or empty if invalid.
 
 ```c#
 int[] getScaleNotes(string scale, string key)
 ```
 Get an array of scale notes.
-  - scale: One of the named scales from ScriptDefinitions.md.
-  - key: Note name and octave.
-  - returns: Array of notes or empty if invalid.
+- scale: One of the named scales from ScriptDefinitions.md or defined in `notes`.
+- key: Note name and octave.
+- returns: Array of notes or empty if invalid.
 
 ### Variable Handlers
 One oddity is handlers for defined variable value changes. For instance:

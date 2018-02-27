@@ -34,4 +34,3 @@ If you are using [Nebulator Functions](ScriptApiNeb) add them here. If it is jus
 Script functions are very C#-like because essentially it is C# (without OO requirements). The compiler adds in the surrounding boilerplate and compiles the whole mess in memory where it executes.
 
 Any functions specified by [Processing Functions](ScriptApiProcessing) or [Nebulator Functions](ScriptApiNeb) are written here.
-
