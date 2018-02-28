@@ -132,7 +132,10 @@ void strokeWeight(int width)
 
 ### Shape - Vertex
 ```c#
-None implemented.
+void beginShape()
+void endShape()
+void endShape(int mode)
+void vertex(int x, int y)
 ```
 
 ### Shape - Loading & Displaying
