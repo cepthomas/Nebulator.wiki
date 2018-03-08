@@ -69,7 +69,8 @@ virtual void setup()
 ```c#
 bool focused 
 int frameCount 
-int frameRate
+int frameRate()
+void frameRate(int num)
 int height 
 void noSmooth() 
 void smooth() 
@@ -151,7 +152,7 @@ int mouseButton
 virtual void mouseClicked() 
 virtual void mouseDragged() 
 virtual void mouseMoved() 
-bool mousePressedP 
+bool mouseIsPressed 
 virtual void mousePressed() 
 virtual void mouseReleased() 
 virtual void mouseWheel() 
@@ -193,7 +194,6 @@ int year()
 ### Output - Text Area
 ```c#
 void print(params object[] args)
-void println(params object[] args)
 void printArray(params object[] what)
 ```
 

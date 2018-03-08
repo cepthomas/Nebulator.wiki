@@ -248,6 +248,6 @@ lever -10 10 MODN;
 // This gets called when MODN control is changed.
 public void On_MODN()
 {
-    println("MODN changed to", MODN);
+    print("MODN changed to", MODN);
 }
 ```

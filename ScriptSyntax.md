@@ -13,7 +13,7 @@ class klass
 {
     public void DoIt(int val)
     {
-        s.println("DoIt got:", val);
+        s.print("DoIt got:", val);
     }
 ```
 
