@@ -14,7 +14,7 @@ Keys: BACKSPACE, TAB, ENTER, RETURN, ESC, DELETE, CODED, ALT, CTRL, SHIFT
 Arc styles: OPEN, CHORD, PIE
 Alignment: BASELINE, TOP, BOTTOM
 Drawing defs: CORNER, CORNERS, RADIUS, SQUARE, ROUND, PROJECT, MITER, BEVEL
-Color mode: RGB, ARGB, HSB, ALPHA
+Color mode: RGB, HSB
 Cursor types: ARROW, CROSS, TEXT, WAIT, HAND, MOVE
 Misc: CLOSE
 ```
@@ -239,6 +239,7 @@ void background(color pcolor)
 void background(string pcolor) 
 void background(string pcolor, int alpha) 
 void background(PImage img) 
+void colorMode(mode)
 void fill(string scolor, int a) 
 void fill(string scolor) 
 void fill(color pcolor, int a) 

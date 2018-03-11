@@ -13,5 +13,6 @@ It should be fairly easy to port simple Processing scripts using this guidance. 
 - polygon drawing is simple: open/closed, filled/unfilled, x/y vertexes.
 - println() is not implemented - use print() instead.
 - frameRate property is replaced by frameRate(num) to set and frameRate() to get.
+- colorMode() is used only for creating colors, not accessing them.
 - Object instantiations need `new` e.g. `color alive = new color(0, 200, 0);`
 - Windows steals TAB, RETURN, ESC, and the arrow keys so currently these are not implemented in keyboard input handling.
