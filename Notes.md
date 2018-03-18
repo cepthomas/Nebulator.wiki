@@ -12,7 +12,10 @@ If you are using a DAW on the same machine as this app, you need a virtual midi 
 One oddity is that it seems that I need to run Nebulator once before starting Reaper. Even then, Reaper will give an error which doesn't seem to matter.
 
 # Graphics Processing
-The app is all WinForms and uses the builtin GDI+. While it is a bit primitive it seems to work ok for now. I messed with SharpDx and OpenTk and WPF but didn't see a really significant boost. Probably my GPU is less than stellar, or those packages default to GDI+ in the background. Anyways, for now it remains GDI+, good enough. [This graphics tool](http://kynosarges.org/WpfPerformance.html) was helpful.
+The app is all WinForms so I started with the builtin GDI+. Some weirdness/slowness started happening so I moved to
+[SkiaSharp](https://github.com/mono/SkiaSharp) which is a major improvement. I also tried OpenTK but it is a bit of a pain
+to set up consistently and sensitive to the GPU and OpenGL drivers installed.
+[This graphics tool](http://kynosarges.org/WpfPerformance.html) was useful too.
 
 # Windows Key Handling
 How windows handles key presses. For example Shift+A produces:
