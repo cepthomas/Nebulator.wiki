@@ -13,9 +13,10 @@ See the Examples directory for material while perusing this.
 File | Description
 ---- | -----------
 example.neb | Source file showing example of static sequence and loop definitions, and creating notes by script functions.
-airport.neb | My take on Eno's Music for Airports - ported from github.com/teropa/musicforairports.js.
+airport.neb | My take on Eno's Music for Airports - from [this](github.com/teropa/musicforairports.js).
 lsys.neb | Draws L-system trees.
 gol.neb | Game of life.
+boids.neb | Port of [flocking](https://processing.org/examples/flocking.html).
 utils.neb | Example of a library file for simple functions.
 *.nebp | Storage for dynamic stuff. This is created and managed by the application and not generally manually edited.
 temp\\\*.cs | Generated C# files which are compiled and executed.
