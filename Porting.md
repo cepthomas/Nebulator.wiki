@@ -4,7 +4,9 @@ It should be fairly easy to port simple Processing scripts using this guidance. 
 - Change overridden functions like `void setup()` to `public override void setup()`.
 - Functions with the same name as intrinsic types need `@` e.g. `@int()`.
 - Data types can be changed to var otherwise floats need to be like `1.23f` or `44` and change `boolean` type to `bool`.
-- Array length etc becomes Length. Also indexing like [][] needs to be [,].
+- ArrayList<T> becomes List<T>.
+- Array `length` etc becomes `Length`. Also indexing like [][] needs to be [,].
+- for (Boid b : boids)becomes foreach (Boid b in boids).
 - `mouseWheel()` is different - instead of a `MouseEvent` param there is a `mouseWheelValue` property.
 - `mousePressed` and `keyPressed` properties are now `mouseIsPressed` and `keyIsPressed` because of conflict with functions of the same name.
 - size() and fullScreen() are set by the host form.
