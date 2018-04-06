@@ -4,4 +4,5 @@
 * [API for Nebulator](ScriptApiNeb)
 * [Script Definitions](ScriptDefinitions)
 * [Porting Processing Scripts](Porting)
+* [Web API](WebApi)
 * [Misc Tech Notes](Notes)
