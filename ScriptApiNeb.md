@@ -25,8 +25,11 @@ The specification of notes (single, chord tones, scale notes) accomodates severa
 - SideStick - Drum name from [ScriptDefinitions](ScriptDefinitions).
 - 57 - Midi note number.
 
+# File Structure
+A neb file is split into two parts. The first part consists of declarative Nebulator elements and the second consists of 
+script functions. The latter is indicated by a `!script` marker.
 
-# Definitions
+## Declarative Section
 
 This section is used for all declarative Nebulator elements. After a variable or constant has been defined, it can be referenced in subsequent sequences or functions in specific ways.
 
@@ -126,7 +129,7 @@ Sequence element definition.
 - dur: Optional duration in Tick.Tock format e.g. 2.08. Drums and functions don't use duration.
 
 
-# Script Functions
+## Script Functions
 The rest of this section defines Processing compatible functionality that you can use in your script section.
 
 ### Properties
