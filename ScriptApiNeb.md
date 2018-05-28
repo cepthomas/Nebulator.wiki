@@ -1,138 +1,42 @@
 
-Support for Nebulator functionality. It's modelled after the Processing API.
+Support for Nebulator sound functionality. It's modelled after the Processing API.
 
 # Nebulator Specific
 
 ## Time
-Before delving into the rest, some explanation of Nebulator time is needed. Nebulator does not use traditional music time but rather a simple representation like 0.29, 28.71, 1.1/2, 19.3/16, etc. This is referred to as Tick.Tock. Tick sort of corresponds to a beat (or whatever you mean it to be) and Tock is 1/96 of a Tick. This does fight a bit with the midi notion of a tick but I like the poetry of it. Also contrary to tradition, the time values are all 0-based. This all makes sense to a software engineer.
+Before delving into the rest, some explanation of Nebulator time is needed. Nebulator does not use traditional music time but rather a simple representation like 0.29, 28.71, etc. This is referred to as Tick.Tock. Tick sort of corresponds to a beat (or whatever you mean it to be) and Tock is 1/96 of a Tick. This does fight a bit with the midi notion of a tick but I like the poetry of it. Also contrary to tradition, the time values are all 0-based. This all makes sense to a software engineer.
 
 Previous incarnations used a floating point number instead of the Time class but this caused some annoying edge conditions. The Time resolution was increased to hundredths which gives us e.g. 6.25 msec resolution at a speed of 100. From the interwebs:  
 `Generally 96 PPQ is sufficient to capture enough temporal variation. However, some musicians like to work with PPQs around 960 or more.`  
-And for measurements of real drummers:  
+As for measurements of real drummers:  
 `Gaussian distribution with a mean value 157 ms and a standard deviation of 8.7 ms.`  
 The wobbler uses 3SD which is 25 msec. So, the overall precision is not ideal but still should be usable.
 
 Some pieces work better with absolute time so scripts have access to a `now` property that supplies the number of seconds since the start button was pressed.
 
-Midi timing uses the Win multimedia timer. There are some inherent problems with the .NET implementations that use simple interop. The NebTimer tightens the errors considerably without compromising by using a whole core to do timing. Or so it seems to me. There's also a Timing Analyzer component for general purpose use.
+Midi timing uses the Win multimedia timer. There are some inherent problems with the .NET implementations that use simple interop. The NebTimer tightens the errors considerably without compromising a whole core to do timing. Or so it seems to me. There's also a TimingAnalyzer component for general purpose use.
 
-## Notes
+## Musical Notes
 The specification of notes (single, chord tones, scale notes) accomodates several flavors.
-- F4 - Named note with octave.
-- F4.dim7 - Named chord from [ScriptDefinitions](ScriptDefinitions).
-- F4.MY_CHORD - Named chord from a script `notes`.
-- MY_SCALE - Named scale from a script `notes`.
+- "F4" - Named note with octave.
+- "F4.o7" - Named chord from [ScriptDefinitions](ScriptDefinitions).
+- "F4.MY_CHORD" - Named chord from a script `notes`.
+- "MY_SCALE" - Named scale from a script `notes`.
 - SideStick - Drum name from [ScriptDefinitions](ScriptDefinitions).
 - 57 - Midi note number.
 
-# File Structure
-A neb file is split into two parts. The first part consists of declarative Nebulator elements and the second consists of 
-script functions. The latter is indicated by a `!script` marker.
-
-## Declarative Section
-
-This section is used for all declarative Nebulator elements. After a variable or constant has been defined, it can be referenced in subsequent sequences or functions in specific ways.
-
-### Static Definitions
-All values are integer, typically in the min/max midi value range.
+## New Types
+Nebulator introduces a few new types to support music construction. They are not meant to be used directly
+(aka opaque references) but created at start and passed around to the actual functions. It will make
+more sense when looking at the example code.
 
 ```c#
-constant name value
+NVariable COL1;
+NTrack DRUMS;
+NSequence DRUMS_SIMPLE;
+NSection PART1;
 ```
-Define an integer constant. Used for time definitions, default values (e.g. volume), etc.
-- name: Used as reference in subsequent sections.
-- value: The constant value.
-
-```c#
-variable name value
-```
-Define a variable. Used for dynamic things like midi control, note number, UI color, etc.
-- name: Used as reference in subsequent sections.
-- value: The initial integer value.
-
-```c#
-notes name root note ...
-```
-Define a group of notes for use as a note, or in a chord or scale.
-- root: The base note.
-- note: Optional list of additional [notes](#notes).
-
-```c#
-midictlin name channel controller varname
-```
-Define a midi input.
-- name: Used as reference in subsequent sections.
-- channel: Midi channel number.
-- controller: The midi controller - integer or value from [ScriptDefinitions](ScriptDefinitions).
-- varname: Defined variable.
-
-```c#
-midictlout name channel controller varname
-```
-Define a midi output.
-- name: Used as reference in subsequent sections.
-- channel: Midi channel number.
-- controller: The midi controller - integer or value from [ScriptDefinitions](ScriptDefinitions).
-- varname: Defined variable.
-
-```c#
-lever name min max varname
-```
-Define a lever. Levers are UI controls that appear in the left pane and can control variables.
-- name: Used as reference in subsequent sections.
-- min: Minimum integer value.
-- max: Maximum integer value.
-- varname: Defined variable.
-
-```c#
-track name channel wobvol wobtime1 wobtime2
-```
-A neb track is associated with a midi channel.
-- name: Track name.
-- channel: Midi channel number to play on.
-- wobvol: Amount to vary volume by - integer or constant. Optional.
-- wobtime1/2: Amount to vary time by (before/after) - integer or constant. Optional. Note - a bit wobbly still...
-
-### Sequence Definitions
-```c#
-section name start lenticks
-```
-Section definition. A section contains all sequences defined after it until an empty line.
-- name: Sequence name.
-- start: Which tick to start playing the sequences.
-- lenticks: Overall length in Ticks - integer or constant.
-
-```c#
-track sequence1, sequence2, ....
-```
-The sequences to be played in the section.
-- track: Name of the pertinent track.
-- sequence(s): Names of the sequences to play.
-
-```c#
-sequence name lenticks
-```
-Sequence definition. A sequence contains all elements defined after it until an empty line.
-- name: Sequence name.
-- lenticks: Overall length in Ticks - integer or constant.
-
-```c#
-when which volume dur
-```
-Sequence element definition.
-- when: When to play the element in the sequence, in Tick.Tock format.
-- which: Element definition can take several forms:
-    - One of [Notes](#notes).
-    - x---x---x---x--- - a pattern of on (x) or not on (-) in sixteenth notes. Useful for drums.
-    - Name of a defined function - executed at when.
-- volume: Note volume - integer or constant.
-- dur: Optional duration in Tick.Tock format e.g. 2.08. Drums and functions don't use duration.
-
-
-## Script Functions
-The rest of this section defines Processing compatible functionality that you can use in your script section.
-
-### Properties
+## Properties
 ```c#
 bool playing
 ```
@@ -178,19 +82,108 @@ int tocksPerTick
 ```
 Tock subdivision. Currently fixed at 96. Read only.
 
-
-### Callback Functions 
+## Callback Functions
 These can be overridden in the user script.
+
+```c#
+virtual void setupNeb()
+```
+Called once to initialize Nebulator stuff.
 
 ```c#
 virtual void step()
 ```
 Called every Tock.
 
+## Factory Functions
+Factories are used to create the opaque objects used in the application.
 
-### API Functions
 ```c#
-void sendMidiNote(track, note, vol, dur)
+NVariable variable(string name, int value)
+```
+Create a variable. Used for dynamic things like midi control, note number, UI color, etc.
+- name: For display in the UI.
+- value: The initial integer value.
+
+```c#
+int NVariable.Value
+```
+Used to get or set the actual value stored in the variable.
+
+```c#
+NVariable.Changed event
+```
+Hook an event handler to changes in the Value.
+
+```c#
+void midiIn(int channel, int controller, NVariable bound)
+```
+Create a midi input.
+- channel: Midi channel number.
+- controller: The midi controller - integer or value from [ScriptDefinitions](ScriptDefinitions).
+- bound: Defined NVariable.
+
+```c#
+void midiOut(int channel, int controller, NVariable bound)
+```
+Create a midi output.
+- channel: Midi channel number.
+- controller: The midi controller - integer or value from [ScriptDefinitions](ScriptDefinitions).
+- bound: Defined NVariable.
+
+```c#
+void lever(int min, int max, NVariable bound)
+```
+Create a lever. Levers are UI controls that appear in the left pane and can control variables.
+- min: Minimum integer value.
+- max: Maximum integer value.
+- bound: Defined NVariable.
+
+```c#
+NTrack track(string name, int channel, int wobvol, int wobbefore, int wobafter)
+```
+A neb track is associated with a midi channel.
+- name: For display in the UI.
+- channel: Midi channel number to play on.
+- wobvol/wobbefore/wobafter: Amount to vary volume and time by. Optional.
+
+```c#
+NSequence sequence(int length)
+```
+Create a sequence.
+- length: Overall length in Ticks.
+
+```c#
+NSequence.Add(float when, object which, int volume, float dur)
+```
+Add notes, chords, user functions to a sequence.
+- when: When to play the element in the sequence, in Tick.Tock format.
+- which: Element definition can take several forms:
+    - One of [Notes](#notes).
+    - x---x---x---x--- - a pattern of on (x) or not on (-) in sixteenth notes. Useful for drums.
+    - Name of a defined function - executed at when.
+- volume: Note volume - integer or constant.
+- dur: Optional duration in Tick.Tock format e.g. 2.08. Drums and functions don't use duration.
+
+```c#
+NSection section(string name, int start, int length)
+```
+Create a section.
+- name: For display in the UI.
+- start: Which tick to start playing the sequences.
+- length: Overall length in Ticks.
+
+```c#
+NSection.Add(NTrack track, NSequence[] seqs)
+```
+Add the sequences to be played in the section.
+- track: Associated track.
+- seqs: Created sequence(s) to play.
+
+## Script Functions
+
+```c#
+void sendMidiNote(NTrack track, object note, int vol, float dur)
 ```
 Send a midi note immediately. Respects solo/mute. Adds a note off to play after dur time.
 - track: Track to send it on - from a track definition.
@@ -199,7 +192,7 @@ Send a midi note immediately. Respects solo/mute. Adds a note off to play after 
 - dur: How long it lasts in Tick.Tock or Time object representation. If 0.0 doesn't add a subsequent NoteOff so the script can control it directly.
 
 ```c#
-void sendMidiController(track, ctl, val)
+void sendMidiController(NTrack track, int ctl, int val)
 ```
 Send a midi controller immediately.
 - track: Track to send it on - from a track definition.
@@ -207,25 +200,32 @@ Send a midi controller immediately.
 - val: Controller value.
 
 ```c#
-void sendPatch(track, patch)
+void sendPatch(NTrack track, int patch)
 ```
 Send a midi patch immediately. Really only needed if using the windows GM.
 - track: Track to send it on - from a track definition.
 - patch: Instrument from [Script Definitions](ScriptDefinitions) or const() or simple integer.
 
 ```c#
-void modulate(track, val)
+void modulate(NTrack track, int val)
 ```
 Modify all notes on the track.
 - track: Which Track to affect - from a Track definition.
 - val: +- steps.
 
 ```c#
-void playSequence(track, seq)
+void playSequence(NTrack track, NSequence seq)
 ```
 Send a sequence immediately.
 - track: Track to send it on - from a Track definition.
 - seq: Which defined Sequence to send.
+
+```c#
+void notes(string name, string parts)
+```
+Define a group of notes for use as a note, or in a chord or scale.
+- name: Reference name.
+- note: List of [notes](#notes).
 
 ```c#
 int[] getNotes(string note)
@@ -241,16 +241,3 @@ Get an array of scale notes.
 - scale: One of the named scales from ScriptDefinitions.md or defined in `notes`.
 - key: Note name and octave.
 - returns: Array of notes or empty if invalid.
-
-### Variable Handlers
-One oddity is handlers for defined variable value changes. For instance:
-```c#
-variable MODN 0;
-lever -10 10 MODN;
-
-// This gets called when MODN control is changed.
-public void On_MODN()
-{
-    print("MODN changed to", MODN);
-}
-```
