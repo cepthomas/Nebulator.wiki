@@ -8,7 +8,8 @@
 - Settings and log are in `C:\Users\<user>\AppData\Local\Nebulator`.
 
 # The Files
-See the Examples directory for material while perusing this.
+See the Examples directory for material while perusing this. There's a few audio generating scripts and a bunch that were
+ported from the Processing world mainly to test the port.
 
 File | Description
 ---- | -----------
@@ -17,6 +18,7 @@ airport.neb | My take on Eno's Music for Airports - from [this](github.com/terop
 lsys.neb | Draws L-system trees.
 gol.neb | Game of life.
 boids.neb | Port of [flocking](https://processing.org/examples/flocking.html).
+generative1/2.neb | Ports of [some generative files](http://alpha.editor.p5js.org/generative-design/sketches).
 utils.neb | Example of a library file for simple functions.
 *.nebp | Storage for dynamic stuff. This is created and managed by the application and not generally manually edited.
 temp\\\*.cs | Generated C# files which are compiled and executed.

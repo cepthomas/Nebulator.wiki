@@ -99,7 +99,7 @@ Called every Tock.
 Factories are used to create the opaque objects used in the application.
 
 ```c#
-NVariable variable(string name, int value)
+NVariable createVariable(string name, int value)
 ```
 Create a variable. Used for dynamic things like midi control, note number, UI color, etc.
 - name: For display in the UI.
@@ -116,7 +116,7 @@ NVariable.Changed event
 Hook an event handler to changes in the Value.
 
 ```c#
-void midiIn(int channel, int controller, NVariable bound)
+void createMidiIn(int channel, int controller, NVariable bound)
 ```
 Create a midi input.
 - channel: Midi channel number.
@@ -124,7 +124,7 @@ Create a midi input.
 - bound: Defined NVariable.
 
 ```c#
-void midiOut(int channel, int controller, NVariable bound)
+void createMidiOut(int channel, int controller, NVariable bound)
 ```
 Create a midi output.
 - channel: Midi channel number.
@@ -132,7 +132,7 @@ Create a midi output.
 - bound: Defined NVariable.
 
 ```c#
-void lever(int min, int max, NVariable bound)
+void createLever(int min, int max, NVariable bound)
 ```
 Create a lever. Levers are UI controls that appear in the left pane and can control variables.
 - min: Minimum integer value.
@@ -140,7 +140,7 @@ Create a lever. Levers are UI controls that appear in the left pane and can cont
 - bound: Defined NVariable.
 
 ```c#
-NTrack track(string name, int channel, int wobvol, int wobbefore, int wobafter)
+NTrack createTrack(string name, int channel, int wobvol, int wobbefore, int wobafter)
 ```
 A neb track is associated with a midi channel.
 - name: For display in the UI.
@@ -148,7 +148,7 @@ A neb track is associated with a midi channel.
 - wobvol/wobbefore/wobafter: Amount to vary volume and time by. Optional.
 
 ```c#
-NSequence sequence(int length)
+NSequence createSequence(int length)
 ```
 Create a sequence.
 - length: Overall length in Ticks.
@@ -166,7 +166,7 @@ Add notes, chords, user functions to a sequence.
 - dur: Optional duration in Tick.Tock format e.g. 2.08. Drums and functions don't use duration.
 
 ```c#
-NSection section(string name, int start, int length)
+NSection createSection(string name, int start, int length)
 ```
 Create a section.
 - name: For display in the UI.
@@ -221,7 +221,7 @@ Send a sequence immediately.
 - seq: Which defined Sequence to send.
 
 ```c#
-void notes(string name, string parts)
+void createNotes(string name, string parts)
 ```
 Define a group of notes for use as a note, or in a chord or scale.
 - name: Reference name.
