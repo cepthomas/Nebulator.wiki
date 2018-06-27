@@ -70,7 +70,7 @@ Nebulator speed in Ticks per minute - roughly equivalent to BPM. Read/write.
 ```c#
 int volume
 ```
-Nebulator master volume - midi velocity. Read/write.
+Nebulator master volume. Read/write.
 
 ```c#
 bool winGm
@@ -95,13 +95,13 @@ virtual void step()
 ```
 Called every Tock.
 
-## Factory Functions
-Factories are used to create the opaque objects used in the application.
+## Variables
+NVariables contain the data of interest as an integer. They can be bound to control inputs and outputs.
 
 ```c#
 NVariable createVariable(string name, int value)
 ```
-Create a variable. Used for dynamic things like midi control, note number, UI color, etc.
+Create a variable. Used for dynamic things like control, note number, UI color, etc.
 - name: For display in the UI.
 - value: The initial integer value.
 
@@ -115,21 +115,46 @@ NVariable.Changed event
 ```
 Hook an event handler to changes in the Value.
 
+## Control Points
+These interface to control I/O, UI widgets, etc. They are bound to a NVariable.
+
 ```c#
-void createMidiIn(int channel, int controller, NVariable bound)
+void createControllerIn(NTrack track, int controller, NVariable bound)
 ```
-Create a midi input.
-- channel: Midi channel number.
-- controller: The midi controller - integer or value from [ScriptDefinitions](ScriptDefinitions).
+Create a control input.
+- track: Associated track.
+- controller: The controller - integer or value from [ScriptDefinitions](ScriptDefinitions).
 - bound: Defined NVariable.
 
 ```c#
-void createMidiOut(int channel, int controller, NVariable bound)
+void createControllerOut(NTrack track, int controller, NVariable bound)
 ```
-Create a midi output.
-- channel: Midi channel number.
-- controller: The midi controller - integer or value from [ScriptDefinitions](ScriptDefinitions).
+Create a control output.
+- track: Associated track.
+- controller: The controller - integer or value from [ScriptDefinitions](ScriptDefinitions).
 - bound: Defined NVariable.
+
+```c#
+void createPitchIn(NTrack track, NVariable bound)
+```
+Create a pitch input.
+- track: Associated track.
+- bound: Defined NVariable.
+
+```c#
+void createPitchOut(NTrack track, NVariable bound)
+```
+Create a pitch output.
+- track: Associated track.
+- bound: Defined NVariable.
+
+```c#
+void createNoteIn(NTrack track, NVariable bound)
+```
+Create a handler for input notes.
+- track: Associated track.
+- bound: Defined NVariable.
+
 
 ```c#
 void createLever(int min, int max, NVariable bound)
@@ -139,10 +164,13 @@ Create a lever. Levers are UI controls that appear in the left pane and can cont
 - max: Maximum integer value.
 - bound: Defined NVariable.
 
+## Dynamic Entities
+These can be used to assemble sequences of notes.
+
 ```c#
 NTrack createTrack(string name, int channel, int wobvol, int wobbefore, int wobafter)
 ```
-A neb track is associated with a midi channel.
+A NTrack is associated with a midi channel.
 - name: For display in the UI.
 - channel: Midi channel number to play on.
 - wobvol/wobbefore/wobafter: Amount to vary volume and time by. Optional.
@@ -181,20 +209,21 @@ Add the sequences to be played in the section.
 - seqs: Created sequence(s) to play.
 
 ## Script Functions
+Call these from inside your script.
 
 ```c#
-void sendMidiNote(NTrack track, object note, int vol, float dur)
+void sendNote(NTrack track, object note, int vol, float dur)
 ```
-Send a midi note immediately. Respects solo/mute. Adds a note off to play after dur time.
+Send a note immediately. Respects solo/mute. Adds a note off to play after dur time.
 - track: Track to send it on - from a track definition.
 - note: One of [Notes](#notes). Named notes and chords need quotes.
 - vol: Note volume. If 0, sends NoteOff instead.
 - dur: How long it lasts in Tick.Tock or Time object representation. If 0.0 doesn't add a subsequent NoteOff so the script can control it directly.
 
 ```c#
-void sendMidiController(NTrack track, int ctl, int val)
+void sendController(NTrack track, int ctl, int val)
 ```
-Send a midi controller immediately.
+Send a controller immediately.
 - track: Track to send it on - from a track definition.
 - ctl: Controller from [Script Definitions](ScriptDefinitions) or const() or simple integer.
 - val: Controller value.
