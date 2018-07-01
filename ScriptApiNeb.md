@@ -99,21 +99,17 @@ Called every Tock.
 NVariables contain the data of interest as an integer. They can be bound to control inputs and outputs.
 
 ```c#
-NVariable createVariable(string name, int value)
+NVariable createVariable(string name, int value, Function handler)
 ```
 Create a variable. Used for dynamic things like control, note number, UI color, etc.
 - name: For display in the UI.
 - value: The initial integer value.
+- handler: Callback function on changes to the value.
 
 ```c#
 int NVariable.Value
 ```
 Used to get or set the actual value stored in the variable.
-
-```c#
-NVariable.Changed event
-```
-Hook an event handler to changes in the Value.
 
 ## Control Points
 These interface to control I/O, UI widgets, etc. They are bound to a NVariable.
@@ -135,25 +131,11 @@ Create a control output.
 - bound: Defined NVariable.
 
 ```c#
-void createPitchIn(NTrack track, NVariable bound)
-```
-Create a pitch input.
-- track: Associated track.
-- bound: Defined NVariable.
-
-```c#
-void createPitchOut(NTrack track, NVariable bound)
-```
-Create a pitch output.
-- track: Associated track.
-- bound: Defined NVariable.
-
-```c#
-void createNoteIn(NTrack track, NVariable bound)
+void createNoteIn(NTrack track, Function handler)
 ```
 Create a handler for input notes.
 - track: Associated track.
-- bound: Defined NVariable.
+- handler: Callback function.
 
 
 ```c#
@@ -234,13 +216,6 @@ void sendPatch(NTrack track, int patch)
 Send a midi patch immediately. Really only needed if using the windows GM.
 - track: Track to send it on - from a track definition.
 - patch: Instrument from [Script Definitions](ScriptDefinitions) or const() or simple integer.
-
-```c#
-void modulate(NTrack track, int val)
-```
-Modify all notes on the track.
-- track: Which Track to affect - from a Track definition.
-- val: +- steps.
 
 ```c#
 void playSequence(NTrack track, NSequence seq)
