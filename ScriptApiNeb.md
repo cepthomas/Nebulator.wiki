@@ -96,7 +96,8 @@ virtual void step()
 Called every Tock.
 
 ## Variables
-NVariables contain the data of interest as an integer. They can be bound to control inputs and outputs.
+NVariables contain the data of interest as an integer. They can be bound to control inputs and outputs
+or to note inputs.
 
 ```c#
 NVariable createVariable(string name, int value, Function handler)
@@ -104,7 +105,7 @@ NVariable createVariable(string name, int value, Function handler)
 Create a variable. Used for dynamic things like control, note number, UI color, etc.
 - name: For display in the UI.
 - value: The initial integer value.
-- handler: Callback function on changes to the value.
+- handler: Callback function when value changes.
 
 ```c#
 int NVariable.Value
@@ -119,7 +120,7 @@ void createControllerIn(NTrack track, int controller, NVariable bound)
 ```
 Create a control input.
 - track: Associated track.
-- controller: The controller - integer or value from [ScriptDefinitions](ScriptDefinitions).
+- controller: The controller id - integer or value from [ScriptDefinitions](ScriptDefinitions).
 - bound: Defined NVariable.
 
 ```c#
@@ -127,16 +128,8 @@ void createControllerOut(NTrack track, int controller, NVariable bound)
 ```
 Create a control output.
 - track: Associated track.
-- controller: The controller - integer or value from [ScriptDefinitions](ScriptDefinitions).
+- controller: The controller id - integer or value from [ScriptDefinitions](ScriptDefinitions).
 - bound: Defined NVariable.
-
-```c#
-void createNoteIn(NTrack track, Function handler)
-```
-Create a handler for input notes.
-- track: Associated track.
-- handler: Callback function.
-
 
 ```c#
 void createLever(int min, int max, NVariable bound)
