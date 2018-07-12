@@ -20,8 +20,8 @@ Midi timing uses the Win multimedia timer. There are some inherent problems with
 The specification of notes (single, chord tones, scale notes) accomodates several flavors.
 - "F4" - Named note with octave.
 - "F4.o7" - Named chord from [ScriptDefinitions](ScriptDefinitions).
-- "F4.MY_CHORD" - Named chord from a script `notes`.
-- "MY_SCALE" - Named scale from a script `notes`.
+- "F4.MY_CHORD" - Named chord from a script `createNotes()`.
+- "MY_SCALE" - Named scale from a script `createNotes()`.
 - SideStick - Drum name from [ScriptDefinitions](ScriptDefinitions).
 - 57 - Midi note number.
 
