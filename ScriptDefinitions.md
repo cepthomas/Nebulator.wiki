@@ -1,5 +1,5 @@
 
-Definitions for use in some Nebulator script functions.
+Definitions for use in Nebulator script functions.
 
 # Chords
 These are the built-in chords. You can add your own in your script.
@@ -281,7 +281,9 @@ BankSelect | 0
 Modulation | 1
 BreathController | 2
 FootController | 4
+PortamentoTime | 5
 MainVolume | 7
+Balance | 8
 Pan | 10
 Expression | 11
 BankSelectLsb | 32
@@ -290,5 +292,9 @@ Portamento | 65
 Sostenuto | 66
 SoftPedal | 67
 LegatoFootswitch | 68
+PortamentoControl | 84
 ResetAllControllers | 121
 AllNotesOff | 123
+# Specials for internal use
+NoteControl | 254
+PitchControl | 255
