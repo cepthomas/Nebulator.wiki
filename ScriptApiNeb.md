@@ -120,15 +120,7 @@ These interface to control I/O, UI widgets, etc. They are bound to a NVariable.
 ```c#
 void createControllerIn(NTrack track, int controller, NVariable bound)
 ```
-Create a control input.
-- track: Associated track.
-- controller: The controller id - integer or value from [ScriptDefinitions](ScriptDefinitions).
-- bound: Defined NVariable.
-
-```c#
-void createControllerOut(NTrack track, int controller, NVariable bound)
-```
-Create a control output.
+Create a controller input.
 - track: Associated track.
 - controller: The controller id - integer or value from [ScriptDefinitions](ScriptDefinitions).
 - bound: Defined NVariable.
