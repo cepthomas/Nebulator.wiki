@@ -293,8 +293,11 @@ Sostenuto | 66
 SoftPedal | 67
 LegatoFootswitch | 68
 PortamentoControl | 84
+AllSoundOff | 120
 ResetAllControllers | 121
+LocalKeyboard | 122
 AllNotesOff | 123
 # Specials for internal use
-NoteControl | 254
-PitchControl | 255
+# Undefined MIDI CCs: 3 9 14-15 20-31 85-90 102-119
+NoteControl | 102
+PitchControl | 103

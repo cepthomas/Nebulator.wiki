@@ -32,7 +32,7 @@ more sense when looking at the example code.
 
 ```c#
 NVariable COL1;
-NTrack DRUMS;
+NChannel DRUMS;
 NSequence DRUMS_SIMPLE;
 NSection PART1;
 ```
@@ -118,10 +118,10 @@ Used to get or set the actual value stored in the variable.
 These interface to control I/O, UI widgets, etc. They are bound to a NVariable.
 
 ```c#
-void createControllerIn(NTrack track, int controller, NVariable bound)
+void createControllerIn(NChannel channel, int controller, NVariable bound)
 ```
 Create a controller input.
-- track: Associated track.
+- channel: Associated channel.
 - controller: The controller id - integer or value from [ScriptDefinitions](ScriptDefinitions).
 - bound: Defined NVariable.
 
@@ -135,9 +135,9 @@ Create a lever. Levers are UI controls that appear in the left pane and can cont
 These can be used to assemble sequences of notes.
 
 ```c#
-NTrack createTrack(string name, int channel, int wobvol, int wobbefore, int wobafter)
+NChannel createChannel(string name, int channel, int wobvol, int wobbefore, int wobafter)
 ```
-A NTrack is associated with a midi channel.
+A NChannel is associated with a midi channel.
 - name: For display in the UI.
 - channel: Midi channel number to play on.
 - wobvol/wobbefore/wobafter: Amount to vary volume and time by. Optional.
@@ -169,44 +169,44 @@ Create a section.
 - length: Overall length in Ticks.
 
 ```c#
-NSection.Add(NTrack track, NSequence[] seqs)
+NSection.Add(NChannel channel, NSequence[] seqs)
 ```
 Add the sequences to be played in the section.
-- track: Associated track.
+- channel: Associated channel.
 - seqs: Created sequence(s) to play.
 
 ## Script Functions
 Call these from inside your script.
 
 ```c#
-void sendNote(NTrack track, object note, int vol, float dur)
+void sendNote(NChannel channel, object note, int vol, float dur)
 ```
 Send a note immediately. Respects solo/mute. Adds a note off to play after dur time.
-- track: Track to send it on - from a track definition.
+- channel: Channel to send it on - from a channel definition.
 - note: One of [Notes](#notes). Named notes and chords need quotes.
 - vol: Note volume. If 0, sends NoteOff instead.
 - dur: How long it lasts in Tick.Tock or Time object representation. If 0.0 doesn't add a subsequent NoteOff so the script can control it directly.
 
 ```c#
-void sendController(NTrack track, int ctl, int val)
+void sendController(NChannel channel, int ctl, int val)
 ```
 Send a controller immediately.
-- track: Track to send it on - from a track definition.
+- channel: Channel to send it on - from a channel definition.
 - ctl: Controller from [Script Definitions](ScriptDefinitions) or const() or simple integer.
 - val: Controller value.
 
 ```c#
-void sendPatch(NTrack track, int patch)
+void sendPatch(NChannel channel, int patch)
 ```
 Send a midi patch immediately. Really only needed if using the windows GM.
-- track: Track to send it on - from a track definition.
+- channel: Channel to send it on - from a channel definition.
 - patch: Instrument from [Script Definitions](ScriptDefinitions) or const() or simple integer.
 
 ```c#
-void playSequence(NTrack track, NSequence seq)
+void playSequence(NChannel channel, NSequence seq)
 ```
 Send a sequence immediately.
-- track: Track to send it on - from a Track definition.
+- channel: Channel to send it on - from a Channel definition.
 - seq: Which defined Sequence to send.
 
 ```c#
