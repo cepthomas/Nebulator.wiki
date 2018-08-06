@@ -184,8 +184,23 @@ void sendNote(NChannel channel, object note, int vol, float dur)
 Send a note immediately. Respects solo/mute. Adds a note off to play after dur time.
 - channel: Channel to send it on - from a channel definition.
 - note: One of [Notes](#notes). Named notes and chords need quotes.
-- vol: Note volume. If 0, sends NoteOff instead.
-- dur: How long it lasts in Tick.Tock or Time object representation. If 0.0 doesn't add a subsequent NoteOff so the script can control it directly.
+- vol: Note volume.
+- dur: How long it lasts in Tick.Tock or Time object representation.
+
+```c#
+void sendNoteOn(NChannel channel, int note, int vol)
+```
+Send a note on immediately. Respects solo/mute. Doesn't add note off.
+- channel: Channel to send it on - from a channel definition.
+- note: Numbered note.
+- vol: Note volume.
+
+```c#
+void sendNoteOff(NChannel channel, int note)
+```
+Send a note off immediately.
+- channel: Channel to send it on - from a channel definition.
+- note: Numbered note.
 
 ```c#
 void sendController(NChannel channel, int ctl, int val)

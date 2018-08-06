@@ -298,6 +298,7 @@ ResetAllControllers | 121
 LocalKeyboard | 122
 AllNotesOff | 123
 # Specials for internal use
+# http://www.nortonmusic.com/midi_cc.html
 # Undefined MIDI CCs: 3 9 14-15 20-31 85-90 102-119
 NoteControl | 102
 PitchControl | 103
