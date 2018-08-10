@@ -14,7 +14,7 @@ The wobbler uses 3SD which is 25 msec. So, the overall precision is not ideal bu
 
 Some pieces work better with absolute time so scripts have access to a `now` property that supplies the number of seconds since the start button was pressed.
 
-Midi timing uses the Win multimedia timer. There are some inherent problems with the .NET implementations that use simple interop. The NebTimer tightens the errors considerably without compromising a whole core to do timing. Or so it seems to me. There's also a TimingAnalyzer component for general purpose use.
+Midi timing uses the Win multimedia timer. There are some inherent problems with the .NET implementations that use simple interop. The MmTimerEx tightens the errors considerably without compromising a whole core to do timing. Or so it seems to me. There's also a TimingAnalyzer component for general purpose use.
 
 ## Musical Notes
 The specification of notes (single, chord tones, scale notes) accomodates several flavors.
