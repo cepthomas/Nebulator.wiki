@@ -6,12 +6,11 @@ It should be fairly easy to port simple Processing scripts using this guidance. 
 - Data types can be changed to var otherwise floats need to be like `1.23f` or `44` and change `boolean` type to `bool`.
 - ArrayList<T> becomes List<T>.
 - Array `length` etc becomes `Length`. Also indexing like [][] needs to be [,].
-- for (Boid b : boids)becomes foreach (Boid b in boids).
+- Iterators like `for (Boid b : boids)` becomes `foreach (Boid b in boids)`.
 - `mouseWheel()` is different - instead of a `MouseEvent` param there is a `mouseWheelValue` property.
 - `mousePressed` and `keyPressed` properties are now `mouseIsPressed` and `keyIsPressed` because of conflict with functions of the same name.
-- size() and fullScreen() are set by the host form.
 - pixelHeight and pixelWidth are fixed at 1.
-- text() doesn't support wrapping (for now).
+- text() doesn't support wrapping for now.
 - polygon drawing is simple: open/closed, filled/unfilled, x/y vertexes.
 - println() is not implemented - use print() instead.
 - frameRate property is replaced by frameRate(num) to set and frameRate() to get.

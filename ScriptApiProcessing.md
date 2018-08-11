@@ -21,6 +21,7 @@ Misc: CLOSE
 
 # Classes
 ### color
+color is implemented here as a class rather than a packed unsigned int.
 ```c#
 color(int r, int g, int b)
 color(int r, int g, int b, int alpha)
@@ -28,7 +29,7 @@ color(string hex)
 color(int gray)
 color(int gray, int alpha)
 
-// Added for Nebulator:
+// Added for this application:
 Color NativeColor
 color(Color native)
 ```
@@ -45,7 +46,7 @@ void set(int x, int y, color color)
 void set(int x, int y, PImage img)
 void resize(int width, int height)
 
-// Added for Nebulator:
+// Added for this application:
 PImage(Bitmap bm)
 ```
 
@@ -53,7 +54,7 @@ PImage(Bitmap bm)
 ```c#
 PFont(string name, int size)
 
-// Added for Nebulator:
+// Added for this application:
 Font NativeFont
 ```
 
@@ -73,6 +74,7 @@ int frameRate()
 void frameRate(int num)
 int height 
 void noSmooth() 
+void size(int w, int h)
 void smooth() 
 void smooth(int level) 
 int width 
