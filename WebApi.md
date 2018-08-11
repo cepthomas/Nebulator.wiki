@@ -10,7 +10,7 @@ Open a file.
 Returns
 ```json
 {
-  "Request": "open/C:/Dev/Nebulator/Dev/dev.neb",
+  "Request": "open/C:/Dev/Nebulator/Dev/dev.np",
   "Result": "OK | ErrorMsg"
 }
 ```
@@ -25,7 +25,7 @@ Returns
   "Result": [
     {
       "ErrorType": "Error",
-      "SourceFile": "C:\\Dev\\Nebulator\\Dev\\dev.neb",
+      "SourceFile": "C:\\Dev\\Nebulator\\Dev\\dev.np",
       "LineNumber": 35,
       "Message": "OK | ErrorMsg"
     }
