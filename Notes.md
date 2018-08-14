@@ -2,7 +2,7 @@
 A place to store notes that don't fit anywhere else, like inside my head.
 
 # Editing Scripts
-Rather than spending the effort on a built-in script editor, I figured it would be easier for you to use your favorite external text editor. Nebulator will watch for changes you make and indicate that recompile is needed.  
+Rather than spending the effort on a built-in script editor, I figured it would be easier for you to use your favorite external text editor. The application will watch for changes you make and indicate that recompile is needed.  
 
 I use Sublime - you can associate .np files with .cs for pretty-close syntax coloring by:  
   `View -> Syntax -> Open all with current extension as C#`
@@ -41,3 +41,6 @@ MouseDown sequence looks like this:
 # Visual Studio
 - VS2017 occasionally exhibits some bizarre behavior doing debug. Per the interwebs, disabling the Diagnostic Tools option in the debug settings appears to help.
 - Disable these warnings: IDE1006, CS1591.
+
+# Midi Loopback
+If you are using a DAW on the same machine as this app, you need a virtual midi loopback. [loopMIDI](http://www.tobias-erichsen.de/software/loopmidi.html) works well with [Reaper](https://www.reaper.fm/) for me. 
