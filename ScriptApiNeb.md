@@ -73,11 +73,6 @@ int volume
 Nebulator master volume. Read/write.
 
 ```c#
-bool winGm
-```
-Indicates using internal synth.
-
-```c#
 int tocksPerTick
 ```
 Tock subdivision. Currently fixed at 96. Read only.
@@ -118,11 +113,12 @@ Used to get or set the actual value stored in the variable.
 These interface to control I/O, UI widgets, etc. They are bound to a NVariable.
 
 ```c#
-void createControllerIn(NChannel channel, int controller, NVariable bound)
+void createController(string commName, int channelNum, int controlId, NVariable bound)
 ```
 Create a controller input.
-- channel: Associated channel.
-- controller: The controller id - integer or value from [ScriptDefinitions](ScriptDefinitions).
+- commName: Associated IO device.
+- channelNum: Associated channel.
+- controlId: The controller id - integer or value from [ScriptDefinitions](ScriptDefinitions).
 - bound: Defined NVariable.
 
 ```c#
@@ -135,11 +131,12 @@ Create a lever. Levers are UI controls that appear in the left pane and can cont
 These can be used to assemble sequences of notes.
 
 ```c#
-NChannel createChannel(string name, int channel, int wobvol, int wobbefore, int wobafter)
+NChannel createChannel(string name, string commName, int channelNum, int wobvol, int wobbefore, int wobafter)
 ```
-A NChannel is associated with a midi channel.
+An NChannel is essentially an output comm (midi) channel.
 - name: For display in the UI.
-- channel: Midi channel number to play on.
+- commName: Associated IO device.
+- channelNum: Midi channel number to play on.
 - wobvol/wobbefore/wobafter: Amount to vary volume and time by. Optional.
 
 ```c#
