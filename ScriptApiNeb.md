@@ -32,6 +32,8 @@ more sense when looking at the example code.
 
 ```c#
 NVariable COL1;
+NOutput MY_MIDI_OUT;
+NInput MY_MIDI_IN;
 NChannel DRUMS;
 NSequence DRUMS_SIMPLE;
 NSection PART1;
@@ -109,14 +111,29 @@ int NVariable.Value
 ```
 Used to get or set the actual value stored in the variable.
 
-## Control Points
+## I/O
+Defines your inputs and outputs. On startup the log lists the available devices including `Virtual Keyboard`.
+
+```c#
+NInput createInput(string commName)
+```
+Create a device input.
+- commName: Associated IO device name.
+
+```c#
+NOutput createOutput(string commName)
+```
+Create a device input.
+- commName: Associated IO device name.
+
+## Controllers
 These interface to control I/O, UI widgets, etc. They are bound to a NVariable.
 
 ```c#
-void createController(string commName, int channelNum, int controlId, NVariable bound)
+void createController(NInput input, int channelNum, int controlId, NVariable bound)
 ```
 Create a controller input.
-- commName: Associated IO device.
+- input: Associated IO device.
 - channelNum: Associated channel.
 - controlId: The controller id - integer or value from [ScriptDefinitions](ScriptDefinitions).
 - bound: Defined NVariable.
@@ -127,22 +144,24 @@ void createLever(NVariable bound)
 Create a lever. Levers are UI controls that appear in the left pane and can control variables.
 - bound: Defined NVariable.
 
-## Dynamic Entities
-These can be used to assemble sequences of notes.
+## Output
 
 ```c#
-NChannel createChannel(string name, string commName, int channelNum, int wobvol, int wobbefore, int wobafter)
+NChannel createChannel(NOutput output, string name, int channelNum, int wobvol, int wobbefore, int wobafter)
 ```
 An NChannel is essentially an output comm (midi) channel.
+- output: Associated IO device.
 - name: For display in the UI.
-- commName: Associated IO device.
 - channelNum: Midi channel number to play on.
 - wobvol/wobbefore/wobafter: Amount to vary volume and time by. Optional.
+
+## Script Functions
+Call these from inside your script.
 
 ```c#
 NSequence createSequence(int length)
 ```
-Create a sequence.
+Create a sequence of notes.
 - length: Overall length in Ticks.
 
 ```c#
@@ -171,9 +190,6 @@ NSection.Add(NChannel channel, NSequence[] seqs)
 Add the sequences to be played in the section.
 - channel: Associated channel.
 - seqs: Created sequence(s) to play.
-
-## Script Functions
-Call these from inside your script.
 
 ```c#
 void sendNote(NChannel channel, object note, int vol, float dur)
