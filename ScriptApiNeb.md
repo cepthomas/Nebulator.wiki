@@ -112,7 +112,7 @@ int NVariable.Value
 Used to get or set the actual value stored in the variable.
 
 ## I/O
-Defines your inputs and outputs. On startup the log lists the available devices including `Virtual Keyboard`.
+Defines your inputs and outputs. On startup the log lists the available devices including fixed `Virtual Keyboard`.
 
 ```c#
 NInput createInput(string commName)
@@ -132,7 +132,7 @@ These interface to control I/O, UI widgets, etc. They are bound to a NVariable.
 ```c#
 void createController(NInput input, int channelNum, int controlId, NVariable bound)
 ```
-Create a controller input.
+Create a controller input. Note that `Virtual Keyboard` always uses channelNum of 0.
 - input: Associated IO device.
 - channelNum: Associated channel.
 - controlId: The controller id - integer or value from [ScriptDefinitions](ScriptDefinitions).
@@ -147,11 +147,11 @@ Create a lever. Levers are UI controls that appear in the left pane and can cont
 ## Output
 
 ```c#
-NChannel createChannel(NOutput output, string name, int channelNum, int wobvol, int wobbefore, int wobafter)
+NChannel createChannel(string name, NOutput output, int channelNum, int wobvol, int wobbefore, int wobafter)
 ```
 An NChannel is essentially an output comm (midi) channel.
-- output: Associated IO device.
 - name: For display in the UI.
+- output: Associated IO device.
 - channelNum: Midi channel number to play on.
 - wobvol/wobbefore/wobafter: Amount to vary volume and time by. Optional.
 
