@@ -109,7 +109,7 @@ Create a variable. Used for dynamic things like control, note number, UI color, 
 ```c#
 int NVariable.Value
 ```
-Used to get or set the actual value stored in the variable.
+Used to get or set the actual value stored in the variable. Setting it triggers the handler function.
 
 ## I/O
 Defines your inputs and outputs. On startup the log lists the available devices including fixed `Virtual Keyboard`.
@@ -135,7 +135,8 @@ void createController(NInput input, int channelNum, int controlId, NVariable bou
 Create a controller input. Note that `Virtual Keyboard` always uses channelNum of 0.
 - input: Associated IO device.
 - channelNum: Associated channel.
-- controlId: The controller id - integer or value from [ScriptDefinitions](ScriptDefinitions).
+- controlId: The controller id - integer or value from [ScriptDefinitions](ScriptDefinitions). It can also be `NoteControl` to use
+      keyboard notes as a controller. The value will then be positive for note on and negative for note off.
 - bound: Defined NVariable.
 
 ```c#
