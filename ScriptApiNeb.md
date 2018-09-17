@@ -231,6 +231,17 @@ Send a midi patch immediately. Really only needed if using the windows GM.
 - channel: Channel to send it on - from a channel definition.
 - patch: Instrument from [Script Definitions](ScriptDefinitions) or const() or simple integer.
 
+Windows GM drum kits:
+- Standard = 0
+- Room = 8
+- Power = 16
+- Electronic = 24
+- TR-808 = 25
+- Jazz = 32
+- Brush = 40
+- Orchestra = 48
+- SFX = 56
+
 ```c#
 void playSequence(NChannel channel, NSequence seq)
 ```

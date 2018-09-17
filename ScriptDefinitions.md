@@ -88,7 +88,7 @@ UkrainianDorian | 1 2 b3 #4 5 6 b7 | Ukrainian Dorian scale | Gypsy | minor
 WholeTone | 1 2 3 #4 #5 #6 | Whole tone scale | |
 Yo | 1 b3 4 5 b7 | Yo scale | |
 
-# Midi Instruments
+# General Midi Instruments
 
 Instrument | Number
 ---------- | ------
@@ -221,7 +221,7 @@ Helicopter | 125
 Applause | 126
 Gunshot | 127
 
-# Midi Drums
+# General Midi Drums
 
 Drum | Number
 ---- | ------
