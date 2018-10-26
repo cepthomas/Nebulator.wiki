@@ -243,7 +243,7 @@ Windows GM drum kits:
 - SFX = 56
 
 ```c#
-void playSequence(NChannel channel, NSequence seq)
+void sendSequence(NChannel channel, NSequence seq)
 ```
 Send a sequence immediately.
 - channel: Channel to send it on - from a Channel definition.
