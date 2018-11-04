@@ -2,7 +2,7 @@
 # Usage
 - Currently this runs only in VS2017, using all the goodness of C#7. No installer yet, it's a build-it-yerself for now. Eventually a Wix project and/or nuget package could be created.
 - Top pane is the UI input/output.
-- Bottom pane is log and midi tracing. Note that midi tracing has an impact on performance so use it only when necessary.
+- Bottom pane is log and comm tracing. Note that comm tracing has an impact on performance so use it only when necessary.
 - Main toolbar has global transport control.
 - Basically open a .np file, press compile, then run.
 - Settings and log are in `C:\Users\<user>\AppData\Local\Nebulator`.

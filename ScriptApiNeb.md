@@ -1,6 +1,8 @@
 
 Support for Nebulator sound functionality. It's modelled after the Processing API.
 
+TODOX add OSC.
+
 # Nebulator Specific
 
 ## Time
