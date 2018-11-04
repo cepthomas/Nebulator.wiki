@@ -1,8 +1,6 @@
 
 Support for Nebulator sound functionality. It's modelled after the Processing API.
 
-TODOX add OSC.
-
 # Nebulator Specific
 
 ## Time
@@ -17,6 +15,14 @@ The wobbler uses 3SD which is 25 msec. So, the overall precision is not ideal bu
 Some pieces work better with absolute time so scripts have access to a `now` property that supplies the number of seconds since the start button was pressed.
 
 Midi timing uses the Win multimedia timer. There are some inherent problems with the .NET implementations that use simple interop. The MmTimerEx tightens the errors considerably without compromising a whole core to do timing. Or so it seems to me. There's also a TimingAnalyzer component for general purpose use.
+
+## Devices and Protocols
+Midi and OSC are supported by Nebulator (or at least reasonable subsets). When creating IO with `createController()` and
+`createChannel()`, the devName parameter identifies the protocol of interest:
+- Channel name for a midi port you have installed on your computer. On startup the log lists the available devices.
+- OSC outputs identified as `OSC:127.0.0.1:1234` where `127.0.0.1` is the endpoint IP and `1234` is the port number.
+- OSC inputs identified as `OSC:1234` where `1234` is the local port number.
+- `Virtual Keyboard` is used to create a virtual keyboard on the screen.
 
 ## Musical Notes
 The specification of notes (single, chord tones, scale notes) accomodates several flavors.
@@ -34,8 +40,6 @@ more sense when looking at the example code.
 
 ```c#
 NVariable COL1;
-NOutput MY_MIDI_OUT;
-NInput MY_MIDI_IN;
 NChannel DRUMS;
 NSequence DRUMS_SIMPLE;
 NSection PART1;
@@ -87,7 +91,7 @@ These can be overridden in the user script.
 ```c#
 virtual void setupNeb()
 ```
-Called once to initialize Nebulator stuff.
+Called once to initialize Nebulator stuff. Note: This function has to return before you can call any of the send() functions.
 
 ```c#
 virtual void step()
@@ -113,29 +117,14 @@ int NVariable.Value
 ```
 Used to get or set the actual value stored in the variable. Setting it triggers the handler function.
 
-## I/O
-Defines your inputs and outputs. On startup the log lists the available devices including fixed `Virtual Keyboard`.
-
-```c#
-NInput createInput(string commName)
-```
-Create a device input.
-- commName: Associated IO device name.
-
-```c#
-NOutput createOutput(string commName)
-```
-Create a device input.
-- commName: Associated IO device name.
-
-## Controllers
+## Input
 These interface to control I/O, UI widgets, etc. They are bound to a NVariable.
 
 ```c#
-void createController(NInput input, int channelNum, int controlId, NVariable bound)
+void createController(string devName, int channelNum, int controlId, NVariable bound)
 ```
 Create a controller input. Note that `Virtual Keyboard` always uses channelNum of 0.
-- input: Associated IO device.
+- devName: Associated IO device name.
 - channelNum: Associated channel.
 - controlId: The controller id - integer or value from [ScriptDefinitions](ScriptDefinitions). It can also be `NoteControl` to use
       keyboard notes as a controller. The value will then be positive for note on and negative for note off.
@@ -150,12 +139,12 @@ Create a lever. Levers are UI controls that appear in the left pane and can cont
 ## Output
 
 ```c#
-NChannel createChannel(string name, NOutput output, int channelNum, int wobvol, int wobbefore, int wobafter)
+NChannel createChannel(string name, string devName, int channelNum, int wobvol, int wobbefore, int wobafter)
 ```
-An NChannel is essentially an output comm (midi) channel.
+An NChannel is essentially an output comm channel.
 - name: For display in the UI.
-- output: Associated IO device.
-- channelNum: Midi channel number to play on.
+- devName: Associated IO device name.
+- channelNum: Channel number to play on.
 - wobvol/wobbefore/wobafter: Amount to vary volume and time by. Optional.
 
 ## Script Functions
