@@ -31,7 +31,7 @@ The specification of notes (single, chord tones, scale notes) accomodates severa
 - "F4.MY_CHORD" - Named chord from a script `createNotes()`.
 - "MY_SCALE" - Named scale from a script `createNotes()`.
 - SideStick - Drum name from [ScriptDefinitions](ScriptDefinitions).
-- 57 - Midi note number.
+- 57 - Midi note number. Can be a double for microtonal support.
 
 ## New Types
 Nebulator introduces a few new types to support music construction. They are not meant to be used directly
@@ -66,12 +66,12 @@ int tock
 Current Nebulator Tock. Read only.
 
 ```c#
-float now
+double now
 ```
 Seconds since playing started. Read only.
 
 ```c#
-float speed
+double speed
 ```
 Nebulator speed in Ticks per minute - roughly equivalent to BPM. Read/write.
 
@@ -103,17 +103,17 @@ NVariables contain the data of interest as an integer. They can be bound to cont
 or to note inputs.
 
 ```c#
-NVariable createVariable(string name, int value, int min, int max, Function handler)
+NVariable createVariable(string name, double value, double min, double max, Function handler)
 ```
 Create a variable. Used for dynamic things like control, note number, UI color, etc.
 - name: For display in the UI.
-- value: The initial integer value.
-- min: Minimum integer value.
-- max: Maximum integer value.
+- value: The initial value.
+- min: Minimum value.
+- max: Maximum value.
 - handler: Callback function when value changes.
 
 ```c#
-int NVariable.Value
+double NVariable.Value
 ```
 Used to get or set the actual value stored in the variable. Setting it triggers the handler function.
 
@@ -139,7 +139,7 @@ Create a lever. Levers are UI controls that appear in the left pane and can cont
 ## Output
 
 ```c#
-NChannel createChannel(string name, string devName, int channelNum, int wobvol, int wobbefore, int wobafter)
+NChannel createChannel(string name, string devName, int channelNum, double wobvol, double wobbefore, double wobafter)
 ```
 An NChannel is essentially an output comm channel.
 - name: For display in the UI.
@@ -157,7 +157,7 @@ Create a sequence of notes.
 - length: Overall length in Ticks.
 
 ```c#
-NSequence.Add(float when, object which, int volume, float dur)
+NSequence.Add(double when, object which, double volume, double dur)
 ```
 Add notes, chords, user functions to a sequence.
 - when: When to play the element in the sequence, in Tick.Tock format.
@@ -165,7 +165,7 @@ Add notes, chords, user functions to a sequence.
     - One of [Notes](#notes).
     - x---x---x---x--- - a pattern of on (x) or not on (-) in sixteenth notes. Useful for drums.
     - Name of a defined function - executed at when.
-- volume: Note volume - integer or constant.
+- volume: Note volume.
 - dur: Optional duration in Tick.Tock format e.g. 2.08. Drums and functions don't use duration.
 
 ```c#
@@ -184,7 +184,7 @@ Add the sequences to be played in the section.
 - seqs: Created sequence(s) to play.
 
 ```c#
-void sendNote(NChannel channel, object note, int vol, float dur)
+void sendNote(NChannel channel, object note, double vol, double dur)
 ```
 Send a note immediately. Respects solo/mute. Adds a note off to play after dur time.
 - channel: Channel to send it on - from a channel definition.
@@ -193,7 +193,7 @@ Send a note immediately. Respects solo/mute. Adds a note off to play after dur t
 - dur: How long it lasts in Tick.Tock or Time object representation.
 
 ```c#
-void sendNoteOn(NChannel channel, int note, int vol)
+void sendNoteOn(NChannel channel, double note, double vol)
 ```
 Send a note on immediately. Respects solo/mute. Doesn't add note off.
 - channel: Channel to send it on - from a channel definition.
@@ -201,14 +201,14 @@ Send a note on immediately. Respects solo/mute. Doesn't add note off.
 - vol: Note volume.
 
 ```c#
-void sendNoteOff(NChannel channel, int note)
+void sendNoteOff(NChannel channel, double note)
 ```
 Send a note off immediately.
 - channel: Channel to send it on - from a channel definition.
 - note: Numbered note.
 
 ```c#
-void sendController(NChannel channel, int ctl, int val)
+void sendController(NChannel channel, int ctl, double val)
 ```
 Send a controller immediately.
 - channel: Channel to send it on - from a channel definition.
@@ -248,14 +248,14 @@ Define a group of notes for use as a note, or in a chord or scale.
 - note: List of [notes](#notes).
 
 ```c#
-int[] getNotes(string note)
+double[] getNotes(string note)
 ```
 Convert the argument into numbered notes.
 - note: One of [Notes](#notes). Needs double quotes.
 - returns: Array of notes or empty if invalid.
 
 ```c#
-int[] getScaleNotes(string scale, string key)
+double[] getScaleNotes(string scale, string key)
 ```
 Get an array of scale notes.
 - scale: One of the named scales from ScriptDefinitions.md or defined in `notes`.

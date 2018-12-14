@@ -82,7 +82,7 @@ int width
 
 # Data
 ```c#
-int @int(float val) 
+int @int(double val) 
 string str(object value) 
 ```
 
@@ -105,14 +105,14 @@ None implemented.
 
 ### Shape - 2D Primitives
 ```c#
-void arc(float x1, float y1, float x2, float y2, float angle1, float angle2, int style)
-void arc(float x1, float y1, float x2, float y2, float angle1, float angle2)
-void ellipse(float x1, float y1, float width, float height)
-void line(float x1, float y1, float x2, float y2)
+void arc(double x1, double y1, double x2, double y2, double angle1, double angle2, int style)
+void arc(double x1, double y1, double x2, double y2, double angle1, double angle2)
+void ellipse(double x1, double y1, double width, double height)
+void line(double x1, double y1, double x2, double y2)
 void point(int x, int y)
 void quad(int x1, int y1, int x2, int y2, int x3, int y3, int x4, int y4)
-void rect(float x1, float y1, float w, float h)
-void triangle(float x1, float y1, float x2, float y2, float x3, float y3)
+void rect(double x1, double y1, double w, double h)
+void triangle(double x1, double y1, double x2, double y2, double x3, double y3)
 ```
 
 ### Shape - Curves
@@ -218,10 +218,10 @@ None implemented.
 ```c#
 void popMatrix() 
 void pushMatrix() 
-void rotate(float angle) 
-void scale(float sc) 
-void scale(float scx, float scy) 
-void translate(float dx, float dy) 
+void rotate(double angle) 
+void scale(double sc) 
+void scale(double scx, double scy) 
+void translate(double dx, double dy) 
 ```
 
 # Lights & Camera
@@ -266,22 +266,22 @@ void stroke(string scolor, int a)
 ```c#
 int alpha(color color) 
 int blue(color color) 
-float brightness(color color) 
+double brightness(color color) 
 color color(int r, int g, int b) 
 color color(int gray) 
 int green(color color) 
-float hue(color color) 
-color lerpColor(color c1, color c2, float amt)
+double hue(color color) 
+color lerpColor(color c1, color c2, double amt)
 int red(color color) 
-float saturation(color color) 
+double saturation(color color) 
 ```
 
 # Image
 
 ### Image - Loading & Displaying
 ```c#
-void image(PImage img, float x, float y)
-void image(PImage img, float x1, float y1, float x2, float y2)
+void image(PImage img, double x, double y)
+void image(PImage img, double x1, double y1, double x2, double y2)
 PImage loadImage(string filename)
 ```
 
@@ -305,7 +305,7 @@ None implemented.
 ### Typography - Loading & Displaying
 ```c#
 PFont createFont(string name, int size)
-void text(string s, float x, float y)
+void text(string s, double x, double y)
 void textFont(PFont font)
 ```
 
@@ -327,50 +327,50 @@ int textDescent()
 ### Math - Calculation
 ```c#
 int abs(int val) 
-float abs(float val) 
-int ceil(float val) 
-float constrain(float val, float min, float max) 
+double abs(double val) 
+int ceil(double val) 
+double constrain(double val, double min, double max) 
 int constrain(int val, int min, int max) 
-float dist(float x1, float y1, float x2, float y2) 
-float dist(float x1, float y1, float z1, float x2, float y2, float z2) 
-float exp(float exponent) 
-int floor(float val) 
-float lerp(float start, float stop, float amt) 
-float log(float val) 
-float mag(float x, float y, float z) 
-float mag(float x, float y) 
-float map(float val, float start1, float stop1, float start2, float stop2) 
-float max(float[] vals) 
+double dist(double x1, double y1, double x2, double y2) 
+double dist(double x1, double y1, double z1, double x2, double y2, double z2) 
+double exp(double exponent) 
+int floor(double val) 
+double lerp(double start, double stop, double amt) 
+double log(double val) 
+double mag(double x, double y, double z) 
+double mag(double x, double y) 
+double map(double val, double start1, double stop1, double start2, double stop2) 
+double max(double[] vals) 
 int max(int[] vals) 
-float min(float[] vals) 
+double min(double[] vals) 
 int min(int[] vals) 
-float norm(float val, float start, float stop) 
-float pow(float val, float exponent) 
-int round(float val) 
-float sq(float val) 
-float sqrt(float val) 
-int truncate(float val) 
+double norm(double val, double start, double stop) 
+double pow(double val, double exponent) 
+int round(double val) 
+double sq(double val) 
+double sqrt(double val) 
+int truncate(double val) 
 ```
 
 ### Math - Trigonometry
 ```c#
-float acos(float val) 
-float asin(float val) 
-float atan(float val) 
-float atan2(float y, float x) 
-float cos(float angle) 
-float degrees(float rad) 
-float radians(float degrees) 
-float sin(float angle) 
-float tan(float angle) 
+double acos(double val) 
+double asin(double val) 
+double atan(double val) 
+double atan2(double y, double x) 
+double cos(double angle) 
+double degrees(double rad) 
+double radians(double degrees) 
+double sin(double angle) 
+double tan(double angle) 
 ```
 
 ### Math - Random
 ```c#
-float random(float max) 
-float random(float min, float max)
+double random(double max) 
+double random(double min, double max)
 int random(int max) // added
 int random(int min, int max) // added
-float randomGaussian() 
+double randomGaussian() 
 void randomSeed(int seed) 
 ```

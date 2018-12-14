@@ -3,7 +3,7 @@ It should be fairly easy to port simple Processing scripts using this guidance. 
 - `import` is not supported. If you have multiple files, you can use `$load`.
 - Change overridden functions like `void setup()` to `public override void setup()`.
 - Functions with the same name as intrinsic types need `@` e.g. `@int()`.
-- Data types can be changed to var otherwise floats need to be like `1.23f` or `44` and change `boolean` type to `bool`.
+- Processing default `float` type is not supported - change all to `double`. Change `boolean` type to `bool`.
 - ArrayList<T> becomes List<T>.
 - Array `length` etc becomes `Length`. Also indexing like [][] needs to be [,].
 - Iterators like `for (Boid b : boids)` becomes `foreach (Boid b in boids)`.
