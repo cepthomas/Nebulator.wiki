@@ -274,31 +274,42 @@ MuteTriangle | 80
 OpenTriangle | 81
 
 # Midi Controllers
-
-Controller | Number
----------- | ------
-BankSelect | 0
-Modulation | 1
-BreathController | 2
-FootController | 4
-PortamentoTime | 5
-MainVolume | 7
-Balance | 8
-Pan | 10
-Expression | 11
-BankSelectLsb | 32
-Sustain | 64
-Portamento | 65
-Sostenuto | 66
-SoftPedal | 67
-LegatoFootswitch | 68
-PortamentoControl | 84
-AllSoundOff | 120
-ResetAllControllers | 121
-LocalKeyboard | 122
-AllNotesOff | 123
-# Specials for internal use
 # http://www.nortonmusic.com/midi_cc.html
-# Undefined MIDI CCs: 3 9 14-15 20-31 85-90 102-119
-NoteControl | 102
-PitchControl | 103
+# Undefined MIDI CCs: 3, 9, 14-15, 20-31, 85-90, 102-119
+# For most controllers marked on/off, on=127 and off=0
+
+Controller | Number | Notes
+---------- | ------ | -----
+BankSelect | 0 | MSB Followed by BankSelectLSB and Program Change
+Modulation | 1 |
+BreathController | 2 |
+FootController | 4 | MSB
+PortamentoTime | 5 | MSB Only use this for portamento time use 65 to turn on/off
+Volume | 7 | 7 and 11 both adjust the volume. Use 7 as you main control, set and forget
+Balance | 8 | MSB Some synths use it
+Pan | 10 | MSB
+Expression | 11 | MSB See 7 - use 11 for volume changes during the track (crescendo, diminuendo, swells, etc.)
+BankSelectLSB | 32 | LSB
+ModulationLSB | 33 | LSB
+BreathControllerLSB | 34 | LSB
+FootControllerLSB | 36 | LSB
+PortamentoTimeLSB | 37 | LSB
+VolumeLSB | 39 | LSB
+BalanceLSB | 40 | LSB
+PanLSB | 42 | LSB
+ExpressionLSB | 43 | LSB
+Sustain | 64 | Hold Pedal on/off
+Portamento | 65 | on/off
+Sostenuto | 66 | on/off
+SoftPedal | 67 | on/off
+Legato | 68 | on/off
+Sustain2 | 69 | Hold Pedal 2 on/off
+PortamentoControl | 84 |
+AllSoundOff | 120 |
+ResetAllControllers | 121 |
+LocalKeyboard | 122 |
+AllNotesOff | 123 |
+# Specials for internal use
+NoteControl | 3
+PitchControl | 9
+# Add the rest here...
