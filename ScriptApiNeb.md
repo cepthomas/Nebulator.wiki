@@ -124,7 +124,7 @@ These interface to control I/O, UI widgets, etc. They are bound to a NVariable.
 void createController(string devName, int channelNum, int controlId, NVariable bound)
 ```
 Create a controller input. Note that `Virtual Keyboard` always uses channelNum of 0.
-- devName: Associated IO device name.
+- devName: Associated IO device name. Must start with `MIDI:` or `OSC:` or `VKEY:`.
 - channelNum: Associated channel.
 - controlId: The controller id - integer or value from [ScriptDefinitions](ScriptDefinitions). It can also be `NoteControl` to use
       keyboard notes as a controller. The value will then be positive for note on and negative for note off.
@@ -143,7 +143,7 @@ NChannel createChannel(string name, string devName, int channelNum, double wobvo
 ```
 An NChannel is essentially an output comm channel.
 - name: For display in the UI.
-- devName: Associated IO device name.
+- devName: Associated IO device name. Must start with `MIDI:` or `OSC:` or `SYNTH:`.
 - channelNum: Channel number to play on.
 - wobvol/wobbefore/wobafter: Amount to vary volume and time by. Optional.
 
@@ -197,7 +197,7 @@ void sendNoteOn(NChannel channel, double note, double vol)
 ```
 Send a note on immediately. Respects solo/mute. Doesn't add note off.
 - channel: Channel to send it on - from a channel definition.
-- note: Numbered note.
+- note: Numbered note. Floating point to support OSC and Synth.
 - vol: Note volume.
 
 ```c#
@@ -205,7 +205,7 @@ void sendNoteOff(NChannel channel, double note)
 ```
 Send a note off immediately.
 - channel: Channel to send it on - from a channel definition.
-- note: Numbered note.
+- note: Numbered note. Floating point to support OSC and Synth.
 
 ```c#
 void sendController(NChannel channel, int ctl, double val)

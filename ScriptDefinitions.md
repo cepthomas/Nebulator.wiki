@@ -285,7 +285,7 @@ Modulation | 1 |
 BreathController | 2 |
 FootController | 4 | MSB
 PortamentoTime | 5 | MSB Only use this for portamento time use 65 to turn on/off
-Volume | 7 | 7 and 11 both adjust the volume. Use 7 as you main control, set and forget
+# Volume | 7 | 7 and 11 both adjust the volume. Use 7 as your main control, set and forget
 Balance | 8 | MSB Some synths use it
 Pan | 10 | MSB
 Expression | 11 | MSB See 7 - use 11 for volume changes during the track (crescendo, diminuendo, swells, etc.)
