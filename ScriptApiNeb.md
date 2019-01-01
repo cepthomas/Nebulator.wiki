@@ -25,7 +25,8 @@ Midi and OSC are supported by Nebulator (or at least reasonable subsets). When c
 - `Virtual Keyboard` is used to create a virtual keyboard on the screen.
 
 ## Musical Notes
-The specification of notes (single, chord tones, scale notes) accomodates several flavors.
+The specification of notes (single, chord tones, scale notes) accomodates several flavors. Note numbers are the midi
+values but in floating point to support microtonal.
 - "F4" - Named note with octave.
 - "F4.o7" - Named chord from [ScriptDefinitions](ScriptDefinitions).
 - "F4.MY_CHORD" - Named chord from a script `createNotes()`.
@@ -165,7 +166,7 @@ Add notes, chords, user functions to a sequence.
     - One of [Notes](#notes).
     - x---x---x---x--- - a pattern of on (x) or not on (-) in sixteenth notes. Useful for drums.
     - Name of a defined function - executed at when.
-- volume: Note volume.
+- volume: Note volume. Normalized to 0.0 - 1.0.
 - dur: Optional duration in Tick.Tock format e.g. 2.08. Drums and functions don't use duration.
 
 ```c#
@@ -189,7 +190,7 @@ void sendNote(NChannel channel, object note, double vol, double dur)
 Send a note immediately. Respects solo/mute. Adds a note off to play after dur time.
 - channel: Channel to send it on - from a channel definition.
 - note: One of [Notes](#notes). Named notes and chords need quotes.
-- vol: Note volume.
+- vol: Note volume. Normalized to 0.0 - 1.0.
 - dur: How long it lasts in Tick.Tock or Time object representation.
 
 ```c#
@@ -198,7 +199,7 @@ void sendNoteOn(NChannel channel, double note, double vol)
 Send a note on immediately. Respects solo/mute. Doesn't add note off.
 - channel: Channel to send it on - from a channel definition.
 - note: Numbered note. Floating point to support OSC and Synth.
-- vol: Note volume.
+- vol: Note volume. Normalized to 0.0 - 1.0.
 
 ```c#
 void sendNoteOff(NChannel channel, double note)
@@ -210,7 +211,7 @@ Send a note off immediately.
 ```c#
 void sendController(NChannel channel, int ctl, double val)
 ```
-Send a controller immediately.
+Send a controller immediately. Not used for Synth.
 - channel: Channel to send it on - from a channel definition.
 - ctl: Controller from [Script Definitions](ScriptDefinitions) or const() or simple integer.
 - val: Controller value.
