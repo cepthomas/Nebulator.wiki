@@ -2,16 +2,16 @@
 A place to store notes that don't fit anywhere else, like inside my head.
 
 # Editing Scripts
-Rather than spending the effort on a built-in script editor, I figured it would be easier for you to use your favorite external text editor. The application will watch for changes you make and indicate that recompile is needed.  
-
-I use Sublime - you can associate .np files with .cs for pretty-close syntax coloring by:  
+- Rather than spending the effort on a built-in script editor, I figured it would be easier for you to use your favorite external text editor. The application will watch for changes you make and indicate that recompile is needed.  
+- I use Sublime - you can associate .np files with .cs for pretty-close syntax coloring by:  
   `View -> Syntax -> Open all with current extension as C#`
 
 # Graphics Processing
-The app is all WinForms so I started with the builtin GDI+. Some weirdness/slowness started happening so I moved to
+- The app is all WinForms so I started with the builtin GDI+. Some weirdness/slowness started happening so I moved to
 [SkiaSharp](https://github.com/mono/SkiaSharp) which is a major improvement. I also tried OpenTK but it is a
 bit of a pain to set up consistently and sensitive to the GPU and OpenGL drivers installed.
-[This graphics tool](http://kynosarges.org/WpfPerformance.html) was useful too.
+- [This graphics tool](http://kynosarges.org/WpfPerformance.html) was useful too.
+- Note that if you create an app with SkiaSharp, be sure to uncheck the Build config box "Prefer 32 bit".
 
 # Windows Key Handling
 How windows handles key presses. For example Shift+A produces:
