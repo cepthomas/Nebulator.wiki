@@ -95,6 +95,11 @@ virtual void setupNeb()
 Called once to initialize Nebulator stuff. Note: This function has to return before you can call any of the send() functions.
 
 ```c#
+virtual void setupNeb2()
+```
+Called if you need to do something with devices after they have been created.
+
+```c#
 virtual void step()
 ```
 Called every Tock.
@@ -140,13 +145,19 @@ Create a lever. Levers are UI controls that appear in the left pane and can cont
 ## Output
 
 ```c#
-NChannel createChannel(string name, string devName, int channelNum, double wobvol, double wobbefore, double wobafter)
+NChannel createChannel(string name, string devName, int channelNum)
 ```
 An NChannel is essentially an output comm channel.
 - name: For display in the UI.
 - devName: Associated IO device name. Must start with `MIDI:` or `OSC:` or `SYNTH:`.
 - channelNum: Channel number to play on.
-- wobvol/wobbefore/wobafter: Amount to vary volume and time by. Optional.
+
+```c#
+void setWobbler(NChannel channel, double volMax, double volMin = 0, double timeMin = 0, double timeMax = 0)
+```
+You can set some random variations for the channel.
+- channel: Associated channel.
+- the rest: optional values to set between 0.0 and 1.0. Set to 0 to ignore.
 
 ## Script Functions
 Call these from inside your script.
