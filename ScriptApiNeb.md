@@ -19,10 +19,12 @@ Midi timing uses the Win multimedia timer. There are some inherent problems with
 ## Devices and Protocols
 Midi and OSC are supported by Nebulator (or at least reasonable subsets). When creating IO with `createController()` and
 `createChannel()`, the devName parameter identifies the protocol of interest:
-- Channel name for a midi port you have installed on your computer. On startup the log lists the available devices.
-- OSC outputs identified as `OSC:127.0.0.1:1234` where `127.0.0.1` is the endpoint IP and `1234` is the port number.
-- OSC inputs identified as `OSC:1234` where `1234` is the local port number.
-- `Virtual Keyboard` is used to create a virtual keyboard on the screen.
+- Midi in or out port you have installed on your computer as `MIDI:my keys`.
+- OSC outputs as `OSC:127.0.0.1:1234` where `127.0.0.1` is the endpoint IP and `1234` is the port number.
+- OSC inputs as `OSC:1234` where `1234` is the local port number.
+- `VKEY:` is used to create a virtual keyboard on the screen.
+
+The help button will show you the devices on your computer.
 
 ## Musical Notes
 The specification of notes (single, chord tones, scale notes) accomodates several flavors. Note numbers are the midi
@@ -141,6 +143,13 @@ void createLever(NVariable bound)
 ```
 Create a lever. Levers are UI controls that appear in the left pane and can control variables.
 - bound: Defined NVariable.
+
+```c#
+void createMeter(NVariable bound, int type)
+```
+Create a meter. Meters are UI controls that appear in the left pane and display values of variables.
+- bound: Defined NVariable.
+- type: One of Linear, Log, ...
 
 ## Output
 
