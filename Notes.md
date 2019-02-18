@@ -41,6 +41,9 @@ MouseDown sequence looks like this:
 # Visual Studio
 - VS2017 occasionally exhibits some bizarre behavior doing debug. Per the interwebs, disabling the Diagnostic Tools option in the debug settings appears to help.
 - Disable these warnings: IDE1006, CS1591.
+- After some update, these appeared:
+  `warning MSB3277: Found conflicts between different versions of "System.IO.Compression" that could not be resolved.`
+  Commenting out the redirect in the .proj file fixed that... shouldn't have.
 
 # Midi Loopback
 If you are using a DAW on the same machine as this app, you need a virtual midi loopback. [loopMIDI](http://www.tobias-erichsen.de/software/loopmidi.html) works well with [Reaper](https://www.reaper.fm/) for me. 

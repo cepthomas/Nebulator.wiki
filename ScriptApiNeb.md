@@ -20,9 +20,9 @@ Midi timing uses the Win multimedia timer. There are some inherent problems with
 Midi and OSC are supported by Nebulator (or at least reasonable subsets). When creating IO with `createController()` and
 `createChannel()`, the devName parameter identifies the protocol of interest:
 - Midi in or out port you have installed on your computer as `MIDI:my keys`.
-- OSC outputs as `OSC:127.0.0.1:1234` where `127.0.0.1` is the endpoint IP and `1234` is the port number.
-- OSC inputs as `OSC:1234` where `1234` is the local port number.
-- `VKEY:` is used to create a virtual keyboard on the screen.
+- OSC outputs as "OSC:127.0.0.1:1234" where `127.0.0.1` is the endpoint IP and `1234` is the port number.
+- OSC inputs as "OSC:1234" where `1234` is the local port number.
+- "VKEY:" is used to create a virtual keyboard on the screen.
 
 The help button will show you the devices on your computer.
 
@@ -92,17 +92,17 @@ Tock subdivision. Currently fixed at 96. Read only.
 These can be overridden in the user script.
 
 ```c#
-virtual void setupNeb()
+public override void setupNeb()
 ```
 Called once to initialize Nebulator stuff. Note: This function has to return before you can call any of the send() functions.
 
 ```c#
-virtual void setupNeb2()
+public override void setupNeb2()
 ```
 Called if you need to do something with devices after they have been created.
 
 ```c#
-virtual void step()
+public override void step()
 ```
 Called every Tock.
 
@@ -111,7 +111,7 @@ NVariables contain the data of interest as an integer. They can be bound to cont
 or to note inputs.
 
 ```c#
-NVariable createVariable(string name, double value, double min, double max, Function handler)
+NVariable createVariable("name", value, min, max, Function handler)
 ```
 Create a variable. Used for dynamic things like control, note number, UI color, etc.
 - name: For display in the UI.
@@ -129,7 +129,7 @@ Used to get or set the actual value stored in the variable. Setting it triggers 
 These interface to control I/O, UI widgets, etc. They are bound to a NVariable.
 
 ```c#
-void createController(string devName, int channelNum, int controlId, NVariable bound)
+void createController("devName", channelNum, controlId, bound)
 ```
 Create a controller input. Note that `Virtual Keyboard` always uses channelNum of 0.
 - devName: Associated IO device name. Must start with `MIDI:` or `OSC:` or `VKEY:`.
@@ -139,22 +139,22 @@ Create a controller input. Note that `Virtual Keyboard` always uses channelNum o
 - bound: Defined NVariable.
 
 ```c#
-void createLever(NVariable bound)
+void createLever(bound)
 ```
 Create a lever. Levers are UI controls that appear in the left pane and can control variables.
 - bound: Defined NVariable.
 
 ```c#
-void createMeter(NVariable bound, int type)
+void createDisplay(bound, type)
 ```
 Create a meter. Meters are UI controls that appear in the left pane and display values of variables.
 - bound: Defined NVariable.
-- type: One of Linear, Log, ...
+- type: One of Linear, Log, Chart.
 
 ## Output
 
 ```c#
-NChannel createChannel(string name, string devName, int channelNum)
+NChannel createChannel("name", "devName", channelNum)
 ```
 An NChannel is essentially an output comm channel.
 - name: For display in the UI.
@@ -162,23 +162,23 @@ An NChannel is essentially an output comm channel.
 - channelNum: Channel number to play on.
 
 ```c#
-void setWobbler(NChannel channel, double volMax, double volMin = 0, double timeMin = 0, double timeMax = 0)
+void setWobbler(channel, volMax, volMin = 0, timeMin = 0, timeMax = 0)
 ```
 You can set some random variations for the channel.
-- channel: Associated channel.
+- channel: Associated NChannel.
 - the rest: optional values to set between 0.0 and 1.0. Set to 0 to ignore.
 
 ## Script Functions
 Call these from inside your script.
 
 ```c#
-NSequence createSequence(int length)
+NSequence createSequence(length)
 ```
 Create a sequence of notes.
 - length: Overall length in Ticks.
 
 ```c#
-NSequence.Add(double when, object which, double volume, double dur)
+NSequence.Add(when, which, volume, dur)
 ```
 Add notes, chords, user functions to a sequence.
 - when: When to play the element in the sequence, in Tick.Tock format.
@@ -190,7 +190,7 @@ Add notes, chords, user functions to a sequence.
 - dur: Optional duration in Tick.Tock format e.g. 2.08. Drums and functions don't use duration.
 
 ```c#
-NSection createSection(string name, int start, int length)
+NSection createSection("name", start, length)
 ```
 Create a section.
 - name: For display in the UI.
@@ -198,49 +198,49 @@ Create a section.
 - length: Overall length in Ticks.
 
 ```c#
-NSection.Add(NChannel channel, NSequence[] seqs)
+NSection.Add(channel, seqs[])
 ```
 Add the sequences to be played in the section.
-- channel: Associated channel.
-- seqs: Created sequence(s) to play.
+- channel: Associated NChannel.
+- seqs: Created NSequence array to play.
 
 ```c#
-void sendNote(NChannel channel, object note, double vol, double dur)
+void sendNote(channel, note, vol, dur)
 ```
 Send a note immediately. Respects solo/mute. Adds a note off to play after dur time.
-- channel: Channel to send it on - from a channel definition.
+- channel: Channel to send it on - from a NChannel definition.
 - note: One of [Notes](#notes). Named notes and chords need quotes.
 - vol: Note volume. Normalized to 0.0 - 1.0.
 - dur: How long it lasts in Tick.Tock or Time object representation.
 
 ```c#
-void sendNoteOn(NChannel channel, double note, double vol)
+void sendNoteOn(channel, note, vol)
 ```
 Send a note on immediately. Respects solo/mute. Doesn't add note off.
-- channel: Channel to send it on - from a channel definition.
+- channel: NChannel to send it on - from a channel definition.
 - note: Numbered note. Floating point to support OSC and Synth.
 - vol: Note volume. Normalized to 0.0 - 1.0.
 
 ```c#
-void sendNoteOff(NChannel channel, double note)
+void sendNoteOff(channel, note)
 ```
 Send a note off immediately.
-- channel: Channel to send it on - from a channel definition.
+- channel: NChannel to send it on - from a channel definition.
 - note: Numbered note. Floating point to support OSC and Synth.
 
 ```c#
-void sendController(NChannel channel, int ctl, double val)
+void sendController(channel, ctl, val)
 ```
 Send a controller immediately. Not used for Synth.
-- channel: Channel to send it on - from a channel definition.
+- channel: NChannel to send it on - from a channel definition.
 - ctl: Controller from [Script Definitions](ScriptDefinitions) or const() or simple integer.
 - val: Controller value.
 
 ```c#
-void sendPatch(NChannel channel, int patch)
+void sendPatch(channel, patch)
 ```
 Send a midi patch immediately. Really only needed if using the windows GM.
-- channel: Channel to send it on - from a channel definition.
+- channel: NChannel to send it on - from a channel definition.
 - patch: Instrument from [Script Definitions](ScriptDefinitions) or const() or simple integer.
 
 Windows GM drum kits:
@@ -255,28 +255,28 @@ Windows GM drum kits:
 - SFX = 56
 
 ```c#
-void sendSequence(NChannel channel, NSequence seq)
+void sendSequence(channel, seq)
 ```
 Send a sequence immediately.
-- channel: Channel to send it on - from a Channel definition.
-- seq: Which defined Sequence to send.
+- channel: NChannel to send it on - from a Channel definition.
+- seq: Which defined NSequence to send.
 
 ```c#
-void createNotes(string name, string parts)
+void createNotes("name", "parts")
 ```
 Define a group of notes for use as a note, or in a chord or scale.
 - name: Reference name.
 - note: List of [notes](#notes).
 
 ```c#
-double[] getNotes(string note)
+double[] getNotes("note")
 ```
 Convert the argument into numbered notes.
-- note: One of [Notes](#notes). Needs double quotes.
+- note: One of [Notes](#notes).
 - returns: Array of notes or empty if invalid.
 
 ```c#
-double[] getScaleNotes(string scale, string key)
+double[] getScaleNotes("scale", "key")
 ```
 Get an array of scale notes.
 - scale: One of the named scales from ScriptDefinitions.md or defined in `notes`.
