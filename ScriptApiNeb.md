@@ -141,13 +141,13 @@ Create a controller input. Note that `Virtual Keyboard` always uses channelNum o
 ```c#
 void createLever(bound)
 ```
-Create a lever. Levers are UI controls that appear in the left pane and can control variables.
+Create a lever. Levers are UI controls that can control variables.
 - bound: Defined NVariable.
 
 ```c#
 void createDisplay(bound, type)
 ```
-Create a meter. Meters are UI controls that appear in the left pane and display values of variables.
+Create a meter. Meters are UI controls that display values of variables.
 - bound: Defined NVariable.
 - type: One of Linear, Log, Chart.
 
