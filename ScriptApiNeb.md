@@ -131,9 +131,9 @@ These interface to control I/O, UI widgets, etc. They are bound to a NVariable.
 ```c#
 void createController("devName", channelNum, controlId, bound)
 ```
-Create a controller input. Note that `Virtual Keyboard` always uses channelNum of 0.
+Create a controller input. Note that `Virtual Keyboard` always uses channelNum of 1.
 - devName: Associated IO device name. Must start with `MIDI:` or `OSC:` or `VKEY:`.
-- channelNum: Associated channel.
+- channelNum: Associated channel. Uses midi 1-16.
 - controlId: The controller id - integer or value from [ScriptDefinitions](ScriptDefinitions). It can also be `NoteControl` to use
       keyboard notes as a controller. The value will then be positive for note on and negative for note off.
 - bound: Defined NVariable.
@@ -158,7 +158,7 @@ NChannel createChannel("name", "devName", channelNum)
 ```
 An NChannel is essentially an output comm channel.
 - name: For display in the UI.
-- devName: Associated IO device name. Must start with `MIDI:` or `OSC:` or `SYNTH:`.
+- devName: Associated IO device name. Must start with `MIDI:` or `OSC:`.
 - channelNum: Channel number to play on.
 
 ```c#

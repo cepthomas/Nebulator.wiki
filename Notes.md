@@ -12,6 +12,7 @@ A place to store notes that don't fit anywhere else, like inside my head.
 bit of a pain to set up consistently and sensitive to the GPU and OpenGL drivers installed.
 - [This graphics tool](http://kynosarges.org/WpfPerformance.html) was useful too.
 - Note that if you create an app with SkiaSharp, be sure to uncheck the Build config box "Prefer 32 bit".
+- See [also](https://github.com/mono/SkiaSharp/issues/190).
 
 # Windows Key Handling
 How windows handles key presses. For example Shift+A produces:
@@ -39,11 +40,12 @@ MouseDown sequence looks like this:
 - MouseUp
 
 # Visual Studio
-- VS2017 occasionally exhibits some bizarre behavior doing debug. Per the interwebs, disabling the Diagnostic Tools option in the debug settings appears to help.
+- VS2017 occasionally exhibits some bizarre behavior during debug. Per the interwebs, disabling the Diagnostic Tools option in the debug settings appears to help.
 - Disable these warnings: IDE1006, CS1591.
 - After some update, these appeared:
   `warning MSB3277: Found conflicts between different versions of "System.IO.Compression" that could not be resolved.`
   Commenting out the redirect in the .proj file fixed that... shouldn't have.
+
 
 # Midi Loopback
 If you are using a DAW on the same machine as this app, you need a virtual midi loopback. [loopMIDI](http://www.tobias-erichsen.de/software/loopmidi.html) works well with [Reaper](https://www.reaper.fm/) for me. 
