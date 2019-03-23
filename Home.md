@@ -8,8 +8,7 @@
 - Settings and log are in `C:\Users\<user>\AppData\Local\Nebulator`.
 
 # The Files
-See the Examples directory for material while perusing this. See also the files
-in the [NProcessing](https://github.com/cepthomas/NProcessing) Examples directory which are pure graphics.
+See the Examples directory for material while perusing this.
 
 File | Description
 ---- | -----------

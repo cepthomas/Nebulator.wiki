@@ -1,4 +1,10 @@
 
+
+TODO fix all this
+
+
+
+
 It should be fairly easy to port simple Processing scripts using this guidance. It is somewhat modelled after [p5](https://github.com/processing/p5.js/wiki/Processing-transition).
 - `import` is not supported. If you have multiple files, you can use `$load`.
 - Change overridden functions like `void setup()` to `public override void setup()`.
@@ -22,3 +28,19 @@ After making these changes you can clean up your file using [AStyle](http://asty
 ```
 AStyle --style=allman <your-file>
 ```
+
+
+
+### Math - Random
+```c#
+double random(double max) 
+double random(double min, double max)
+int random(int max) // added
+int random(int min, int max) // added
+double randomGaussian() 
+void randomSeed(int seed) 
+```
+
+double map(double val, double start1, double stop1, double start2, double stop2) 
+
+

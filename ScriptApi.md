@@ -92,12 +92,12 @@ Tock subdivision. Currently fixed at 96. Read only.
 These can be overridden in the user script.
 
 ```c#
-public override void setupNeb()
+public override void setup()
 ```
 Called once to initialize Nebulator stuff. Note: This function has to return before you can call any of the send() functions.
 
 ```c#
-public override void setupNeb2()
+public override void setup2()
 ```
 Called if you need to do something with devices after they have been created.
 
