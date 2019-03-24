@@ -5,6 +5,11 @@ Script functions are very C#-like because essentially it is C# (without OO requi
 
 Any functions specified by [Processing Functions](ScriptApiProcessing) or [Nebulator Functions](ScriptApiNeb) are written here.  
 
+You can clean up your script file using [AStyle](http://astyle.sourceforge.net/).
+```
+AStyle --style=allman <your-file>
+```
+
 # General
 Double slash `//` is used for comments. C style `/* ... */` is not supported.  
 
