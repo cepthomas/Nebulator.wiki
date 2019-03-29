@@ -3,7 +3,7 @@ A place to store notes that don't fit anywhere else, like inside my head.
 
 # Editing Scripts
 - Rather than spending the effort on a built-in script editor, I figured it would be easier for you to use your favorite external text editor. The application will watch for changes you make and indicate that recompile is needed.  
-- I use Sublime - you can associate .np files with .cs for pretty-close syntax coloring by:  
+- I use Sublime - you can associate .neb files with .cs for pretty-close syntax coloring by:  
   `View -> Syntax -> Open all with current extension as C#`
 
 # Graphics Processing
