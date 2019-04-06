@@ -172,10 +172,9 @@ You can set some random variations for the channel.
 Call these from inside your script.
 
 ```c#
-NSequence createSequence(length)
+NSequence createSequence()
 ```
 Create a sequence of notes.
-- length: Overall length in Ticks.
 
 ```c#
 NSequence.Add(when, which, volume, dur)
@@ -210,7 +209,7 @@ void sendNote(channel, note, vol, dur)
 Send a note immediately. Respects solo/mute. Adds a note off to play after dur time.
 - channel: Channel to send it on - from a NChannel definition.
 - note: One of [Notes](#notes). Named notes and chords need quotes.
-- vol: Note volume. Normalized to 0.0 - 1.0.
+- vol: Note volume. Normalized to 0.0 - 1.0. 0.0 means note off.
 - dur: How long it lasts in Tick.Tock or Time object representation.
 
 ```c#
@@ -282,3 +281,9 @@ Get an array of scale notes.
 - scale: One of the named scales from ScriptDefinitions.md or defined in `notes`.
 - key: Note name and octave.
 - returns: Array of notes or empty if invalid.
+
+## Debugging
+```c#
+void print(params object[] args)
+void printArray(params object[] what)
+```
