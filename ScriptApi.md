@@ -172,9 +172,10 @@ You can set some random variations for the channel.
 Call these from inside your script.
 
 ```c#
-NSequence createSequence()
+NSequence createSequence(length)
 ```
 Create a sequence of notes.
+- length: Overall length in Ticks.
 
 ```c#
 NSequence.Add(when, which, volume, dur)
