@@ -45,7 +45,6 @@ more sense when looking at the example code.
 NVariable COL1;
 NChannel DRUMS;
 NSequence DRUMS_SIMPLE;
-NSection PART1;
 ```
 ## Properties
 ```c#
@@ -188,21 +187,6 @@ Add notes, chords, user functions to a sequence.
     - Name of a defined function - executed at when.
 - volume: Note volume. Normalized to 0.0 - 1.0.
 - dur: Optional duration in Tick.Tock format e.g. 2.08. Drums and functions don't use duration.
-
-```c#
-NSection createSection("name", start, length)
-```
-Create a section.
-- name: For display in the UI.
-- start: Which tick to start playing the sequences.
-- length: Overall length in Ticks.
-
-```c#
-NSection.Add(channel, seqs[])
-```
-Add the sequences to be played in the section.
-- channel: Associated NChannel.
-- seqs: Created NSequence array to play.
 
 ```c#
 void sendNote(channel, note, vol, dur)
