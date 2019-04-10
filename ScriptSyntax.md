@@ -22,7 +22,7 @@ class klass
 {
     public void DoIt(int val)
     {
-        s.print("DoIt got:", val);
+        s.Print("DoIt got:", val);
     }
 ```
 

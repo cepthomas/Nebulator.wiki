@@ -17,8 +17,8 @@ Some pieces work better with absolute time so scripts have access to a `now` pro
 Midi timing uses the Win multimedia timer. There are some inherent problems with the .NET implementations that use simple interop. The MmTimerEx tightens the errors considerably without compromising a whole core to do timing. Or so it seems to me. There's also a TimingAnalyzer component for general purpose use.
 
 ## Devices and Protocols
-Midi and OSC are supported by Nebulator (or at least reasonable subsets). When creating IO with `createController()` and
-`createChannel()`, the devName parameter identifies the protocol of interest:
+Midi and OSC are supported by Nebulator (or at least reasonable subsets). When creating IO with `CreateController()` and
+`CreateChannel()`, the devName parameter identifies the protocol of interest:
 - Midi in or out port you have installed on your computer as `MIDI:my keys`.
 - OSC outputs as "OSC:127.0.0.1:1234" where `127.0.0.1` is the endpoint IP and `1234` is the port number.
 - OSC inputs as "OSC:1234" where `1234` is the local port number.
@@ -31,8 +31,8 @@ The specification of notes (single, chord tones, scale notes) accomodates severa
 values but in floating point to support microtonal.
 - "F4" - Named note with octave.
 - "F4.o7" - Named chord from [ScriptDefinitions](ScriptDefinitions).
-- "F4.MY_CHORD" - Named chord from a script `createNotes()`.
-- "MY_SCALE" - Named scale from a script `createNotes()`.
+- "F4.MY_CHORD" - Named chord from a script `CreateNotes()`.
+- "MY_SCALE" - Named scale from a script `CreateNotes()`.
 - SideStick - Drum name from [ScriptDefinitions](ScriptDefinitions).
 - 57 - Midi note number. Can be a double for microtonal support.
 
@@ -48,42 +48,42 @@ NSequence DRUMS_SIMPLE;
 ```
 ## Properties
 ```c#
-bool playing
+bool Playing
 ```
 Indicates that sound is playing. Read only.
 
 ```c#
-Time stepTime
+Time StepTime
 ```
 Current Nebulator step time object. Read only.
 
 ```c#
-int tick
+int Tick
 ```
 Current Nebulator Tick. Read only.
 
 ```c#
-int tock
+int Tock
 ```
 Current Nebulator Tock. Read only.
 
 ```c#
-double now
+double Now
 ```
 Seconds since playing started. Read only.
 
 ```c#
-double speed
+double Speed
 ```
 Nebulator speed in Ticks per minute - roughly equivalent to BPM. Read/write.
 
 ```c#
-int volume
+int Volume
 ```
 Nebulator master volume. Read/write.
 
 ```c#
-int tocksPerTick
+int TocksPerTick
 ```
 Tock subdivision. Currently fixed at 96. Read only.
 
@@ -91,17 +91,17 @@ Tock subdivision. Currently fixed at 96. Read only.
 These can be overridden in the user script.
 
 ```c#
-public override void setup()
+public override void Setup()
 ```
 Called once to initialize Nebulator stuff. Note: This function has to return before you can call any of the send() functions.
 
 ```c#
-public override void setup2()
+public override void Setup2()
 ```
 Called if you need to do something with devices after they have been created.
 
 ```c#
-public override void step()
+public override void Step()
 ```
 Called every Tock.
 
@@ -110,7 +110,7 @@ NVariables contain the data of interest as an integer. They can be bound to cont
 or to note inputs.
 
 ```c#
-NVariable createVariable("name", value, min, max, Function handler)
+NVariable CreateVariable("name", value, min, max, Function handler)
 ```
 Create a variable. Used for dynamic things like control, note number, UI color, etc.
 - name: For display in the UI.
@@ -128,7 +128,7 @@ Used to get or set the actual value stored in the variable. Setting it triggers 
 These interface to control I/O, UI widgets, etc. They are bound to a NVariable.
 
 ```c#
-void createController("devName", channelNum, controlId, bound)
+void CreateController("devName", channelNum, controlId, bound)
 ```
 Create a controller input. Note that `Virtual Keyboard` always uses channelNum of 1.
 - devName: Associated IO device name. Must start with `MIDI:` or `OSC:` or `VKEY:`.
@@ -138,13 +138,13 @@ Create a controller input. Note that `Virtual Keyboard` always uses channelNum o
 - bound: Defined NVariable.
 
 ```c#
-void createLever(bound)
+void CreateLever(bound)
 ```
 Create a lever. Levers are UI controls that can control variables.
 - bound: Defined NVariable.
 
 ```c#
-void createDisplay(bound, type)
+void CreateDisplay(bound, type)
 ```
 Create a meter. Meters are UI controls that display values of variables.
 - bound: Defined NVariable.
@@ -153,7 +153,7 @@ Create a meter. Meters are UI controls that display values of variables.
 ## Output
 
 ```c#
-NChannel createChannel("name", "devName", channelNum)
+NChannel CreateChannel("name", "devName", channelNum)
 ```
 An NChannel is essentially an output comm channel.
 - name: For display in the UI.
@@ -161,7 +161,7 @@ An NChannel is essentially an output comm channel.
 - channelNum: Channel number to play on.
 
 ```c#
-void setWobbler(channel, volMax, volMin = 0, timeMin = 0, timeMax = 0)
+void SetWobbler(channel, volMax, volMin = 0, timeMin = 0, timeMax = 0)
 ```
 You can set some random variations for the channel.
 - channel: Associated NChannel.
@@ -171,7 +171,7 @@ You can set some random variations for the channel.
 Call these from inside your script.
 
 ```c#
-NSequence createSequence(length)
+NSequence CreateSequence(length)
 ```
 Create a sequence of notes.
 - length: Overall length in Ticks.
@@ -189,7 +189,7 @@ Add notes, chords, user functions to a sequence.
 - dur: Optional duration in Tick.Tock format e.g. 2.08. Drums and functions don't use duration.
 
 ```c#
-void sendNote(channel, note, vol, dur)
+void SendNote(channel, note, vol, dur)
 ```
 Send a note immediately. Respects solo/mute. Adds a note off to play after dur time.
 - channel: Channel to send it on - from a NChannel definition.
@@ -198,30 +198,30 @@ Send a note immediately. Respects solo/mute. Adds a note off to play after dur t
 - dur: How long it lasts in Tick.Tock or Time object representation.
 
 ```c#
-void sendNoteOn(channel, note, vol)
+void SendNoteOn(channel, note, vol)
 ```
 Send a note on immediately. Respects solo/mute. Doesn't add note off.
 - channel: NChannel to send it on - from a channel definition.
-- note: Numbered note. Floating point to support OSC and Synth.
+- note: Numbered note. Floating point to support OSC.
 - vol: Note volume. Normalized to 0.0 - 1.0.
 
 ```c#
-void sendNoteOff(channel, note)
+void SendNoteOff(channel, note)
 ```
 Send a note off immediately.
 - channel: NChannel to send it on - from a channel definition.
-- note: Numbered note. Floating point to support OSC and Synth.
+- note: Numbered note. Floating point to support OSC.
 
 ```c#
-void sendController(channel, ctl, val)
+void SendController(channel, ctl, val)
 ```
-Send a controller immediately. Not used for Synth.
+Send a controller immediately.
 - channel: NChannel to send it on - from a channel definition.
 - ctl: Controller from [Script Definitions](ScriptDefinitions) or const() or simple integer.
 - val: Controller value.
 
 ```c#
-void sendPatch(channel, patch)
+void SendPatch(channel, patch)
 ```
 Send a midi patch immediately. Really only needed if using the windows GM.
 - channel: NChannel to send it on - from a channel definition.
@@ -239,28 +239,28 @@ Windows GM drum kits:
 - SFX = 56
 
 ```c#
-void sendSequence(channel, seq)
+void SendSequence(channel, seq)
 ```
 Send a sequence immediately.
 - channel: NChannel to send it on - from a Channel definition.
 - seq: Which defined NSequence to send.
 
 ```c#
-void createNotes("name", "parts")
+void CreateNotes("name", "parts")
 ```
 Define a group of notes for use as a note, or in a chord or scale.
 - name: Reference name.
 - note: List of [notes](#notes).
 
 ```c#
-double[] getNotes("note")
+double[] GetNotes("note")
 ```
 Convert the argument into numbered notes.
 - note: One of [Notes](#notes).
 - returns: Array of notes or empty if invalid.
 
 ```c#
-double[] getScaleNotes("scale", "key")
+double[] GetScaleNotes("scale", "key")
 ```
 Get an array of scale notes.
 - scale: One of the named scales from ScriptDefinitions.md or defined in `notes`.
@@ -269,6 +269,5 @@ Get an array of scale notes.
 
 ## Debugging
 ```c#
-void print(params object[] args)
-void printArray(params object[] what)
+void Print(params object[] args)
 ```
