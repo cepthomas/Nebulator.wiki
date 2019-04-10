@@ -12,7 +12,7 @@ As for measurements of real drummers:
 `Gaussian distribution with a mean value 157 ms and a standard deviation of 8.7 ms.`  
 The wobbler uses 3SD which is 25 msec. So, the overall precision is not ideal but still should be usable.
 
-Some pieces work better with absolute time so scripts have access to a `now` property that supplies the number of seconds since the start button was pressed.
+Some pieces work better with absolute time so scripts have access to a `Now` property that supplies the number of seconds since the start button was pressed.
 
 Midi timing uses the Win multimedia timer. There are some inherent problems with the .NET implementations that use simple interop. The MmTimerEx tightens the errors considerably without compromising a whole core to do timing. Or so it seems to me. There's also a TimingAnalyzer component for general purpose use.
 
@@ -86,6 +86,12 @@ Nebulator master volume. Read/write.
 int TocksPerTick
 ```
 Tock subdivision. Currently fixed at 96. Read only.
+
+```c#
+Dictionary<Time, string> TimeDefs
+```
+Collection of important times (usually sections or parts) mainly for display in the UI. It is assumed that the last one
+is the length of the whole composition. If this collection is empty the composition is considered never-ending.
 
 ## Callback Functions
 These can be overridden in the user script.
