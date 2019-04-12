@@ -88,10 +88,9 @@ int TocksPerTick
 Tock subdivision. Currently fixed at 96. Read only.
 
 ```c#
-Dictionary<Time, string> TimeDefs
+int CurrentSection
 ```
-Collection of important times (usually sections or parts) mainly for display in the UI. It is assumed that the last one
-is the length of the whole composition. If this collection is empty the composition is considered never-ending.
+Current section (if using section defs).
 
 ## Callback Functions
 These can be overridden in the user script.
@@ -155,6 +154,14 @@ void CreateDisplay(bound, type)
 Create a meter. Meters are UI controls that display values of variables.
 - bound: Defined NVariable.
 - type: One of Linear, Log, Chart.
+
+```c#
+void CreateSection(tick, name)
+```
+Create a defined section. Used to update the CurrentSection property and for display in the time control.
+If not used the composition is considered never-ending.
+- tick: Which Tick it starts at.
+- name: UI display.
 
 ## Output
 
