@@ -41,6 +41,10 @@ Nebulator introduces a few new types to support music construction. They are not
 (aka opaque references) but created at start and passed around to the actual functions. It will make
 more sense when looking at the example code.
 
+## Warnings
+Do not call any of the SendXXX() functions while in the Setup() function.
+
+
 ```c#
 NVariable COL1;
 NChannel DRUMS;
@@ -98,12 +102,12 @@ These can be overridden in the user script.
 ```c#
 public override void Setup()
 ```
-Called once to initialize Nebulator stuff. Note: This function has to return before you can call any of the send() functions.
+Called once to initialize Nebulator stuff.
 
 ```c#
 public override void Setup2()
 ```
-Called if you need to do something with devices after they have been created.
+Called if you need to do something with devices after they have been created which happens after Setup() returns.
 
 ```c#
 public override void Step()
@@ -252,11 +256,12 @@ Windows GM drum kits:
 - SFX = 56
 
 ```c#
-void SendSequence(channel, seq)
+void SendSequence(channel, seq, ticks, ...)
 ```
-Send a sequence immediately.
+Send a sequence.
 - channel: NChannel to send it on - from a Channel definition.
 - seq: Which defined NSequence to send.
+- ticks: Time(s) to send the sequence. If empty, send immediately.
 
 ```c#
 void CreateNotes("name", "parts")
