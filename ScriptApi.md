@@ -170,12 +170,13 @@ If not used the composition is considered never-ending.
 ## Output
 
 ```c#
-NChannel CreateChannel("name", "devName", channelNum)
+NChannel CreateChannel("name", "devName", channelNum, isdrums)
 ```
 An NChannel is essentially an output comm channel.
 - name: For display in the UI.
 - devName: Associated IO device name. Must start with `MIDI:` or `OSC:`.
 - channelNum: Channel number to play on.
+- isdrums: Optional flag to automatically add a short duration to each note.
 
 ```c#
 void SetWobbler(channel, volMax, volMin = 0, timeMin = 0, timeMax = 0)
