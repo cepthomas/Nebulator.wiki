@@ -28,7 +28,7 @@ The help button will show you the devices on your computer.
 
 ## Musical Notes
 The specification of notes (single, chord tones, scale notes) accomodates several flavors. Note numbers are the midi
-values but in floating point to support microtonal.
+values but as `double` to support microtonal.
 - "F4" - Named note with octave.
 - "F4.o7" - Named chord from [ScriptDefinitions](ScriptDefinitions).
 - "F4.MY_CHORD" - Named chord from a script `CreateNotes()`.
@@ -36,20 +36,21 @@ values but in floating point to support microtonal.
 - SideStick - Drum name from [ScriptDefinitions](ScriptDefinitions).
 - 57 - Midi note number. Can be a double for microtonal support.
 
+## Warnings
+Do not call any of the SendXXX() functions while in the Setup() function. The channels are not created
+until the Setup2() function.
+
 ## New Types
 Nebulator introduces a few new types to support music construction. They are not meant to be used directly
 (aka opaque references) but created at start and passed around to the actual functions. It will make
 more sense when looking at the example code.
 
-## Warnings
-Do not call any of the SendXXX() functions while in the Setup() function.
-
-
 ```c#
-NVariable COL1;
-NChannel DRUMS;
-NSequence DRUMS_SIMPLE;
+NVariable vColor;
+NChannel chDrums;
+NSequence seqDrumsVerse;
 ```
+
 ## Properties
 ```c#
 bool Playing
@@ -91,11 +92,6 @@ int TocksPerTick
 ```
 Tock subdivision. Currently fixed at 96. Read only.
 
-```c#
-int CurrentSection
-```
-Current section (if using section defs).
-
 ## Callback Functions
 These can be overridden in the user script.
 
@@ -115,7 +111,7 @@ public override void Step()
 Called every Tock.
 
 ## Variables
-NVariables contain the data of interest as an integer. They can be bound to control inputs and outputs
+NVariables contain the data of interest as a double. They can be bound to control inputs and outputs
 or to note inputs.
 
 ```c#
@@ -137,35 +133,28 @@ Used to get or set the actual value stored in the variable. Setting it triggers 
 These interface to control I/O, UI widgets, etc. They are bound to a NVariable.
 
 ```c#
-void CreateController("devName", channelNum, controlId, bound)
+void CreateController("devName", channelNum, controlId, boundVar)
 ```
-Create a controller input. Note that `Virtual Keyboard` always uses channelNum of 1.
+Create a controller input. Note that `VKEY` (Virtual Keyboard) always uses channelNum of 1.
 - devName: Associated IO device name. Must start with `MIDI:` or `OSC:` or `VKEY:`.
 - channelNum: Associated channel. Uses midi 1-16.
-- controlId: The controller id - integer or value from [ScriptDefinitions](ScriptDefinitions). It can also be `NoteControl` to use
-      keyboard notes as a controller. The value will then be positive for note on and negative for note off.
-- bound: Defined NVariable.
+- controlId: The controller id - integer or value from [ScriptDefinitions](ScriptDefinitions). It can also be
+  `NoteControl` to use keyboard notes as a controller. The value will then be positive for note on and
+  negative for note off.
+- boundVar: Defined NVariable.
 
 ```c#
-void CreateLever(bound)
+void CreateLever(boundVar)
 ```
 Create a lever. Levers are UI controls that can control variables.
-- bound: Defined NVariable.
+- boundVar: Defined NVariable.
 
 ```c#
-void CreateDisplay(bound, type)
+void CreateDisplay(boundVar, type)
 ```
 Create a meter. Meters are UI controls that display values of variables.
-- bound: Defined NVariable.
+- boundVar: Defined NVariable.
 - type: One of Linear, Log, Chart.
-
-```c#
-void CreateSection(tick, name)
-```
-Create a defined section. Used to update the CurrentSection property and for display in the time control.
-If not used the composition is considered never-ending.
-- tick: Which Tick it starts at.
-- name: UI display.
 
 ## Output
 
@@ -185,26 +174,65 @@ You can set some random variations for the channel.
 - channel: Associated NChannel.
 - the rest: optional values to set between 0.0 and 1.0. Set to 0 to ignore.
 
-## Script Functions
-Call these from inside your script.
-
+## Sequences and Sections
+A composition is comprised of NSections each of which has one or more NSequences.
+You first create your sequences like this:
 ```c#
-NSequence CreateSequence(length)
+NSequence CreateSequence(length, name, elements[]);
 ```
 Create a sequence of notes.
 - length: Overall length in Ticks.
+- name: Optional.
+- elements: 1 to N descriptors of what to play when. This can take several forms:
+    - { when, which, volume, dur }
+    - { when, drum, volume }
+    - { when, function, volume }
+    - { pattern, which, volume, dur }
+    - { pattern, drum, volume }
+        - when: When to play the element in the sequence, in Tick.Tock format.
+        - which/drum: One of [Notes](#notes).
+        - volume: Note volume. Normalized to 0.0 - 1.0.
+        - dur: Optional duration in Tick.Tock format e.g. 2.08. Drums and functions don't use duration.
+        - function: Name of a defined function - executed at when.
+        - pattern: a string of on (N = relative volume) or not on (-) in sixteenth notes. `|` is ignored, used for visuals only. Particularly useful for drum patterns.
 
+A nonsensical example:
 ```c#
-NSequence.Add(when, which, volume, dur)
+NSequence seqKeysChorus = CreateSequence(2*MEAS, "Keys Chorus", new NSequenceElements
+{
+    { 0.00, "F4",  0.7,  0.32 },
+    { "|7-------7-------|7-------7-------|", "G4.m7", KEYS_VOL, 1.2 },
+    { 1.00,  RideCymbal1,  DRUM_VOL },
+    { 1.32,  "B4.m7",  0.7,  0.32 },
+    { 1.60, MyAlgoFunc, 0.8 },
+});
 ```
-Add notes, chords, user functions to a sequence.
-- when: When to play the element in the sequence, in Tick.Tock format.
-- which: Element definition can take several forms:
-    - One of [Notes](#notes).
-    - x---x---x---x--- - a pattern of on (x) or not on (-) in sixteenth notes. Useful for drums.
-    - Name of a defined function - executed at when.
-- volume: Note volume. Normalized to 0.0 - 1.0.
-- dur: Optional duration in Tick.Tock format e.g. 2.08. Drums and functions don't use duration.
+
+Then you group sequences into sections, typically things live verse, chorus, bridge, etc.
+```c#
+void CreateSection(length, name, elements[]);
+```
+Create a defined section.
+- length: Overall length in Ticks.
+- name: Displayed in time control while playing.
+- elements: 1 to N descriptors of which sequences to play - { channel, mode, sequences[] }
+    - channel: pertinent channel
+    - mode: Once or Loop for the length
+    - sequences: 1 to N sequences to play sequentially
+
+An example:
+```c#
+CreateSection(4*MEAS, "Middle", new NSectionElements
+{
+    { chKeys,  Loop,  seqKeysChorus },
+    { chDrums, Loop,  seqDrumsVerse },
+    { chBass,  Loop,  seqBassVerse  },
+    { chSynth, Once,  seqAlgo,  seqEmpty, seqDynamic, seqEmpty }
+});
+```
+
+## Script Functions
+Call these from inside your script.
 
 ```c#
 void SendNote(channel, note, vol, dur)
@@ -229,6 +257,13 @@ void SendNoteOff(channel, note)
 Send a note off immediately.
 - channel: NChannel to send it on - from a channel definition.
 - note: Numbered note. Floating point to support OSC.
+
+```c#
+void SendSequence(channel, seq) 
+```
+Send a sequence immediately.
+- channel: NChannel to send it on - from a Channel definition.
+- seq: Which defined NSequence to send.
 
 ```c#
 void SendController(channel, ctl, val)
@@ -257,14 +292,6 @@ Windows GM drum kits:
 - SFX = 56
 
 ```c#
-void SendSequence(channel, seq, ticks, ...)
-```
-Send a sequence.
-- channel: NChannel to send it on - from a Channel definition.
-- seq: Which defined NSequence to send.
-- ticks: Time(s) to send the sequence. If empty, send immediately.
-
-```c#
 void CreateNotes("name", "parts")
 ```
 Define a group of notes for use as a note, or in a chord or scale.
@@ -272,7 +299,7 @@ Define a group of notes for use as a note, or in a chord or scale.
 - note: List of [notes](#notes).
 
 ```c#
-double[] GetNotes("note")
+double[] GetChordNotes("note")
 ```
 Convert the argument into numbered notes.
 - note: One of [Notes](#notes).
