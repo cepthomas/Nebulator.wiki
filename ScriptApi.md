@@ -181,7 +181,7 @@ You first create your sequences like this:
 NSequence CreateSequence(length, name, elements[]);
 ```
 Create a sequence of notes.
-- length: Overall length in Ticks.
+- length: Overall length in measures.
 - name: Optional.
 - elements: 1 to N descriptors of what to play when. This can take several forms:
     - { when, which, volume, dur }
@@ -198,7 +198,7 @@ Create a sequence of notes.
 
 A nonsensical example:
 ```c#
-NSequence seqKeysChorus = CreateSequence(2*MEAS, "Keys Chorus", new NSequenceElements
+NSequence seqKeysChorus = CreateSequence(2, "Keys Chorus", new NSequenceElements
 {
     { 0.00, "F4",  0.7,  0.32 },
     { "|7-------7-------|7-------7-------|", "G4.m7", KEYS_VOL, 1.2 },
@@ -213,7 +213,7 @@ Then you group sequences into sections, typically things live verse, chorus, bri
 void CreateSection(length, name, elements[]);
 ```
 Create a defined section.
-- length: Overall length in Ticks.
+- length: Overall length in measures.
 - name: Displayed in time control while playing.
 - elements: 1 to N descriptors of which sequences to play - { channel, mode, sequences[] }
     - channel: pertinent channel
@@ -222,7 +222,7 @@ Create a defined section.
 
 An example:
 ```c#
-CreateSection(4*MEAS, "Middle", new NSectionElements
+CreateSection(4, "Middle", new NSectionElements
 {
     { chKeys,  Loop,  seqKeysChorus },
     { chDrums, Loop,  seqDrumsVerse },
