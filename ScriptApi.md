@@ -194,14 +194,16 @@ Create a sequence of notes.
         - volume: Note volume. Normalized to 0.0 - 1.0.
         - dur: Optional duration in Tick.Tock format e.g. 2.08. Drums and functions don't use duration.
         - function: Name of a defined function - executed at when.
-        - pattern: a string of on (N = relative volume) or not on (-) in sixteenth notes. `|` is ignored, used for visuals only. Particularly useful for drum patterns.
+        - pattern: describes a sequence of notes, kind of like a piano roll. `1 to 9` starts a note which is held 
+          for subsequent `-`. The note is ended with any other character than `-`. `|`, `.` and ` ` are ignored, 
+          used for visual assist only. These are particularly useful for drum patterns.
 
 A nonsensical example:
 ```c#
 NSequence seqKeysChorus = CreateSequence(2, "Keys Chorus", new NSequenceElements
 {
     { 0.00, "F4",  0.7,  0.32 },
-    { "|7-------7-------|7-------7-------|", "G4.m7", KEYS_VOL, 1.2 },
+    { "|7--     7--     |7--     7--     |", "G4.m7", KEYS_VOL, 1.2 },
     { 1.00,  RideCymbal1,  DRUM_VOL },
     { 1.32,  "B4.m7",  0.7,  0.32 },
     { 1.60, MyAlgoFunc, 0.8 },
