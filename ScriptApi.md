@@ -168,7 +168,7 @@ An NChannel is essentially an output comm channel.
 - isdrums: Optional flag to automatically add a short duration to each note.
 
 ```c#
-void SetWobbler(channel, volMax, volMin = 0, timeMin = 0, timeMax = 0)
+void CreateWobbler(channel, volMax, volMin = 0, timeMin = 0, timeMax = 0)
 ```
 You can set some random variations for the channel.
 - channel: Associated NChannel.
@@ -178,10 +178,10 @@ You can set some random variations for the channel.
 A composition is comprised of NSections each of which has one or more NSequences.
 You first create your sequences like this:
 ```c#
-NSequence CreateSequence(length, name, elements[]);
+NSequence CreateSequence(meas, name, elements[]);
 ```
 Create a sequence of notes.
-- length: Overall length in measures.
+- meas: Overall length in measures.
 - name: Optional.
 - elements: 1 to N descriptors of what to play when. This can take several forms:
     - { when, which, volume, dur }
@@ -212,14 +212,14 @@ NSequence seqKeysChorus = CreateSequence(2, "Keys Chorus", new NSequenceElements
 
 Then you group sequences into sections, typically things live verse, chorus, bridge, etc.
 ```c#
-void CreateSection(length, name, elements[]);
+void CreateSection(meas, name, elements[]);
 ```
 Create a defined section.
-- length: Overall length in measures.
+- meas: Overall length in measures.
 - name: Displayed in time control while playing.
 - elements: 1 to N descriptors of which sequences to play - { channel, mode, sequences[] }
     - channel: pertinent channel
-    - mode: Once or Loop for the length
+    - mode: Once or Loop for the measure
     - sequences: 1 to N sequences to play sequentially
 
 An example:
