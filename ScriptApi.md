@@ -159,20 +159,13 @@ Create a meter. Meters are UI controls that display values of variables.
 ## Output
 
 ```c#
-NChannel CreateChannel("name", "devName", channelNum, isdrums)
+NChannel CreateChannel("name", "devName", channelNum, volWobble)
 ```
 An NChannel is essentially an output comm channel.
 - name: For display in the UI.
 - devName: Associated IO device name. Must start with `MIDI:` or `OSC:`.
 - channelNum: Channel number to play on.
-- isdrums: Optional flag to automatically add a short duration to each note.
-
-```c#
-void CreateWobbler(channel, volMax, volMin = 0, timeMin = 0, timeMax = 0)
-```
-You can set some random variations for the channel.
-- channel: Associated NChannel.
-- the rest: optional values to set between 0.0 and 1.0. Set to 0 to ignore.
+- volWobble: Optional value to add some randomization.
 
 ## Sequences and Sections
 A composition is comprised of NSections each of which has one or more NSequences.
