@@ -171,11 +171,10 @@ An NChannel is essentially an output comm channel.
 A composition is comprised of NSections each of which has one or more NSequences.
 You first create your sequences like this:
 ```c#
-NSequence CreateSequence(meas, name, elements[]);
+NSequence CreateSequence(meas, elements[]);
 ```
 Create a sequence of notes.
 - meas: Overall length in measures.
-- name: Optional.
 - elements: 1 to N descriptors of what to play when. This can take several forms:
     - { when, which, volume, dur }
     - { when, drum, volume }
@@ -193,7 +192,7 @@ Create a sequence of notes.
 
 A nonsensical example:
 ```c#
-NSequence seqKeysChorus = CreateSequence(2, "Keys Chorus", new NSequenceElements
+NSequence seqKeysChorus = CreateSequence(2, new NSequenceElements
 {
     { 0.00, "F4",  0.7,  0.32 },
     { "|7--     7--     |7--     7--     |", "G4.m7", KEYS_VOL, 1.2 },
