@@ -5,8 +5,8 @@ Support for Nebulator sound functionality. It's modelled after the Processing AP
 
 ## Time
 Time is described as a floating point value `Beat.Tick` where
-- Beat as in the traditional definition = quarter note
-- Tick is the subdivision of Beat. Fixed at 4 giving resolution of sixteenth notes.
+- Beat as in the traditional definition = quarter note. From 0 to N.
+- Tick is the subdivision of Beat. Fixed at 4 giving resolution of sixteenth notes. From 0 to 3.
 
 Neb doesn't care about measures, that's up to you.
 
