@@ -4,13 +4,13 @@ Support for Nebulator sound functionality. It's modelled after the Processing AP
 # Nebulator Specific
 
 ## Time
-Before delving into the rest, some explanation of Nebulator time is needed. Nebulator does not use traditional music time but rather a simple representation like 0.29, 28.71, etc. This is referred to as Tick.Tock. Tick sort of corresponds to a beat (or whatever you mean it to be) and Tock is 1/96 of a Tick. This does fight a bit with the midi notion of a tick but I like the poetry of it. Also contrary to tradition, the time values are all 0-based. This all makes sense to a software engineer.
+Time is described as a floating point value `Beat.Tick` where
+- Beat as in the traditional definition = quarter note
+- Tick is the subdivision of Beat. Fixed at 4 giving resolution of sixteenth notes.
 
-Previous incarnations used a floating point number instead of the Time class but this caused some annoying edge conditions. The Time resolution was increased to hundredths which gives us e.g. 6.25 msec resolution at a speed of 100. From the interwebs:  
-`Generally 96 PPQ is sufficient to capture enough temporal variation. However, some musicians like to work with PPQs around 960 or more.`  
-As for measurements of real drummers:  
-`Gaussian distribution with a mean value 157 ms and a standard deviation of 8.7 ms.`  
-The wobbler uses 3SD which is 25 msec. So, the overall precision is not ideal but still should be usable.
+Neb doesn't care about measures, that's up to you.
+
+Previous incarnations used a floating point number instead of the Time class but this caused some annoying edge conditions.
 
 Some pieces work better with absolute time so scripts have access to a `Now` property that supplies the number of seconds since the start button was pressed.
 
@@ -63,14 +63,14 @@ Time StepTime
 Current Nebulator step time object. Read only.
 
 ```c#
+int Beat
+```
+Current Nebulator Beat. Read only.
+
+```c#
 int Tick
 ```
 Current Nebulator Tick. Read only.
-
-```c#
-int Tock
-```
-Current Nebulator Tock. Read only.
 
 ```c#
 double Now
@@ -80,7 +80,7 @@ Seconds since playing started. Read only.
 ```c#
 double Speed
 ```
-Nebulator speed in Ticks per minute - roughly equivalent to BPM. Read/write.
+Nebulator speed in BPM. Read/write.
 
 ```c#
 int Volume
@@ -88,9 +88,9 @@ int Volume
 Nebulator master volume. Read/write.
 
 ```c#
-int TocksPerTick
+int TicksPerBeat
 ```
-Tock subdivision. Currently fixed at 96. Read only.
+Beat subdivision. Currently fixed at 4. Read only.
 
 ## Callback Functions
 These can be overridden in the user script.
@@ -108,7 +108,7 @@ Called if you need to do something with devices after they have been created whi
 ```c#
 public override void Step()
 ```
-Called every Tock.
+Called every Tick.
 
 ## Variables
 NVariables contain the data of interest as a double. They can be bound to control inputs and outputs
@@ -171,20 +171,20 @@ An NChannel is essentially an output comm channel.
 A composition is comprised of NSections each of which has one or more NSequences.
 You first create your sequences like this:
 ```c#
-NSequence CreateSequence(meas, elements[]);
+NSequence CreateSequence(beats, elements[]);
 ```
 Create a sequence of notes.
-- meas: Overall length in measures.
+- beats: Overall length in beats.
 - elements: 1 to N descriptors of what to play when. This can take several forms:
     - { when, which, volume, dur }
     - { when, drum, volume }
     - { when, function, volume }
     - { pattern, which, volume, dur }
     - { pattern, drum, volume }
-        - when: When to play the element in the sequence, in Tick.Tock format.
+        - when: When to play the element in the sequence, in Beat.Tick format.
         - which/drum: One of [Notes](#notes).
         - volume: Note volume. Normalized to 0.0 - 1.0.
-        - dur: Optional duration in Tick.Tock format e.g. 2.08. Drums and functions don't use duration.
+        - dur: Optional duration in Beat.Tick format e.g. 2.2. Drums and functions don't use duration.
         - function: Name of a defined function - executed at when.
         - pattern: describes a sequence of notes, kind of like a piano roll. `1 to 9` starts a note which is held 
           for subsequent `-`. The note is ended with any other character than `-`. `|`, `.` and ` ` are ignored, 
@@ -194,20 +194,20 @@ A nonsensical example:
 ```c#
 NSequence seqKeysChorus = CreateSequence(2, new NSequenceElements
 {
-    { 0.00, "F4",  0.7,  0.32 },
+    { 0.0, "F4",  0.7,  0.2 },
     { "|7--     7--     |7--     7--     |", "G4.m7", KEYS_VOL, 1.2 },
-    { 1.00,  RideCymbal1,  DRUM_VOL },
-    { 1.32,  "B4.m7",  0.7,  0.32 },
-    { 1.60, MyAlgoFunc, 0.8 },
+    { 1.0,  RideCymbal1,  DRUM_VOL },
+    { 1.2,  "B4.m7",  0.7,  0.3 },
+    { 1.3, MyAlgoFunc, 0.8 },
 });
 ```
 
 Then you group sequences into sections, typically things live verse, chorus, bridge, etc.
 ```c#
-void CreateSection(meas, name, elements[]);
+void CreateSection(beats, name, elements[]);
 ```
 Create a defined section.
-- meas: Overall length in measures.
+- beats: Overall length in beats.
 - name: Displayed in time control while playing.
 - elements: 1 to N descriptors of which sequences to play - { channel, mode, sequences[] }
     - channel: pertinent channel
@@ -216,7 +216,7 @@ Create a defined section.
 
 An example:
 ```c#
-CreateSection(4, "Middle", new NSectionElements
+CreateSection(16, "Middle", new NSectionElements
 {
     { chKeys,  Loop,  seqKeysChorus },
     { chDrums, Loop,  seqDrumsVerse },
@@ -235,7 +235,7 @@ Send a note immediately. Respects solo/mute. Adds a note off to play after dur t
 - channel: Channel to send it on - from a NChannel definition.
 - note: One of [Notes](#notes). Named notes and chords need quotes.
 - vol: Note volume. Normalized to 0.0 - 1.0. 0.0 means note off.
-- dur: How long it lasts in Tick.Tock or Time object representation.
+- dur: How long it lasts in Beat.Tick or Time object representation.
 
 ```c#
 void SendNoteOn(channel, note, vol)
