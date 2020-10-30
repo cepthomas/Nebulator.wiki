@@ -6,14 +6,6 @@ A place to store notes that don't fit anywhere else, like inside my head.
 - I use Sublime - you can associate .neb files with .cs for pretty-close syntax coloring by:  
   `View -> Syntax -> Open all with current extension as C#`
 
-# Graphics Processing
-- The app is all WinForms so I started with the builtin GDI+. Some weirdness/slowness started happening so I moved to
-[SkiaSharp](https://github.com/mono/SkiaSharp) which is a major improvement. I also tried OpenTK but it is a
-bit of a pain to set up consistently and sensitive to the GPU and OpenGL drivers installed.
-- [This graphics tool](http://kynosarges.org/WpfPerformance.html) was useful too.
-- Note that if you create an app with SkiaSharp, be sure to uncheck the Build config box "Prefer 32 bit".
-- See [also](https://github.com/mono/SkiaSharp/issues/190).
-
 # Windows Key Handling
 How windows handles key presses. For example Shift+A produces:
 - KeyDown: KeyCode=Keys.ShiftKey, KeyData=Keys.ShiftKey | Keys.Shift, Modifiers=Keys.Shift
