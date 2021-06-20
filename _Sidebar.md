@@ -2,5 +2,4 @@
 * [General Script Syntax](ScriptSyntax)
 * [API for Nebulator](ScriptApi)
 * [Script Definitions](ScriptDefinitions)
-* [Web API](WebApi)
 * [Misc Tech Notes](Notes)
