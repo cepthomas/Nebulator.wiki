@@ -260,7 +260,7 @@ Send a sequence immediately.
 ```c#
 void SendController(channel, ctl, val)
 ```
-Send a controller immediately.
+Send a controller immediately. Useful for things like panning and bank select.
 - channel: NChannel to send it on - from a channel definition.
 - ctl: Controller from [Script Definitions](ScriptDefinitions) or const() or simple integer.
 - val: Controller value.
