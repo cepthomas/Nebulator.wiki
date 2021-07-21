@@ -14,15 +14,13 @@ Previous incarnations used a floating point number instead of the Time class but
 
 Some pieces work better with absolute time so scripts have access to a `Now` property that supplies the number of seconds since the start button was pressed.
 
-Midi timing uses the Win multimedia timer. There are some inherent problems with the .NET implementations that use simple interop. The MmTimerEx tightens the errors considerably without compromising a whole core to do timing. Or so it seems to me. There's also a TimingAnalyzer component for general purpose use.
-
 ## Devices and Protocols
 Midi and OSC are supported by Nebulator (or at least reasonable subsets). When creating IO with `CreateController()` and
-`CreateChannel()`, the devName parameter identifies the protocol of interest:
-- Midi in or out port you have installed on your computer as `MIDI:my keys`.
-- OSC outputs as "OSC:127.0.0.1:1234" where `127.0.0.1` is the endpoint IP and `1234` is the port number.
-- OSC inputs as "OSC:1234" where `1234` is the local port number.
-- "VKEY:" is used to create a virtual keyboard on the screen.
+`CreateChannel()`, the device parameter identifies the protocol of interest:
+- Midi in or out ports you have installed on your computer as specified in your settings.
+- OSC outputs as specified in the settings as "127.0.0.1:1234" where `127.0.0.1` is the endpoint IP and `1234` is the port number.
+- OSC inputs as specified in the settings as the local port number.
+- Also available is a virtual keyboard on the screen.
 
 The help button will show you the devices on your computer.
 
@@ -133,10 +131,10 @@ Used to get or set the actual value stored in the variable. Setting it triggers 
 These interface to control I/O, UI widgets, etc. They are bound to a NVariable.
 
 ```c#
-void CreateController("devName", channelNum, controlId, boundVar)
+void CreateController(device, channelNum, controlId, boundVar)
 ```
-Create a controller input. Note that `VKEY` (Virtual Keyboard) always uses channelNum of 1.
-- devName: Associated IO device name. Must start with `MIDI:` or `OSC:` or `VKEY:`.
+Create a controller input. Note that VkeyIn (Virtual Keyboard) always uses channelNum of 1.
+- device: DeviceType.MidiIn or DeviceType.OscIn or DeviceType.VkeyIn.
 - channelNum: Associated channel. Uses midi 1-16.
 - controlId: The controller id - integer or value from [ScriptDefinitions](ScriptDefinitions). It can also be
   `NoteControl` to use keyboard notes as a controller. The value will then be positive for note on and
@@ -159,11 +157,11 @@ Create a meter. Meters are UI controls that display values of variables.
 ## Output
 
 ```c#
-NChannel CreateChannel("name", "devName", channelNum, volWobble)
+NChannel CreateChannel("name", device, channelNum, volWobble)
 ```
 An NChannel is essentially an output comm channel.
 - name: For display in the UI.
-- devName: Associated IO device name. Must start with `MIDI:` or `OSC:`.
+- device: DeviceType.MidiOut or DeviceType.OscOut.
 - channelNum: Channel number to play on.
 - volWobble: Optional value to add some randomization.
 
