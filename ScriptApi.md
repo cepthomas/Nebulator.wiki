@@ -4,9 +4,9 @@ Support for Nebulator sound functionality. It's modelled after the Processing AP
 # Nebulator Specific
 
 ## Time
-Time is described as a floating point value `Beat.Tick` where
+Time is described as a floating point value `Beat.Subdiv` where
 - Beat as in the traditional definition = quarter note. From 0 to N.
-- Tick is the subdivision of Beat. Fixed at 4 giving resolution of sixteenth notes. From 0 to 3.
+- Subdiv is the subdivision of Beat. Fixed at 4 giving resolution of sixteenth notes. From 0 to 3.
 
 Neb doesn't care about measures, that's up to you.
 
@@ -66,9 +66,9 @@ int Beat
 Current Nebulator Beat. Read only.
 
 ```c#
-int Tick
+int Subdiv
 ```
-Current Nebulator Tick. Read only.
+Current Nebulator Subdiv. Read only.
 
 ```c#
 double Now
@@ -86,7 +86,7 @@ int Volume
 Nebulator master volume. Read/write.
 
 ```c#
-int TicksPerBeat
+int SubdivsPerBeat
 ```
 Beat subdivision. Currently fixed at 4. Read only.
 
@@ -106,7 +106,7 @@ Called if you need to do something with devices after they have been created whi
 ```c#
 public override void Step()
 ```
-Called every Tick.
+Called every Subdiv.
 
 ## Variables
 NVariables contain the data of interest as a double. They can be bound to control inputs and outputs
@@ -179,10 +179,10 @@ Create a sequence of notes.
     - { when, function, volume }
     - { pattern, which, volume, dur }
     - { pattern, drum, volume }
-        - when: When to play the element in the sequence, in Beat.Tick format.
+        - when: When to play the element in the sequence, in Beat.Subdiv format.
         - which/drum: One of [Notes](#notes).
         - volume: Note volume. Normalized to 0.0 - 1.0.
-        - dur: Optional duration in Beat.Tick format e.g. 2.2. Drums and functions don't use duration.
+        - dur: Optional duration in Beat.Subdiv format e.g. 2.2. Drums and functions don't use duration.
         - function: Name of a defined function - executed at when.
         - pattern: describes a sequence of notes, kind of like a piano roll. `1 to 9` starts a note which is held 
           for subsequent `-`. The note is ended with any other character than `-`. `|`, `.` and ` ` are ignored, 
@@ -233,7 +233,7 @@ Send a note immediately. Respects solo/mute. Adds a note off to play after dur t
 - channel: Channel to send it on - from a NChannel definition.
 - note: One of [Notes](#notes). Named notes and chords need quotes.
 - vol: Note volume. Normalized to 0.0 - 1.0. 0.0 means note off.
-- dur: How long it lasts in Beat.Tick or Time object representation.
+- dur: How long it lasts in Beat.Subdiv or Time object representation.
 
 ```c#
 void SendNoteOn(channel, note, vol)
