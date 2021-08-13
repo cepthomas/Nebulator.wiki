@@ -177,17 +177,18 @@ Create a sequence of notes.
     - { when, which, volume, dur }
     - { when, drum, volume }
     - { when, function, volume }
-    - { pattern, which, volume, dur }
-    - { pattern, drum, volume }
+    - { pattern, subdivs, which, volume, dur }
+    - { pattern, subdivs, drum, volume }
         - when: When to play the element in the sequence, in Beat.Subdiv format.
         - which/drum: One of [Notes](#notes).
         - volume: Note volume. Normalized to 0.0 - 1.0.
         - dur: Optional duration in Beat.Subdiv format e.g. 2.2. Drums and functions don't use duration.
         - function: Name of a defined function - executed at when.
-        - pattern: describes a sequence of notes, kind of like a piano roll. `1 to 9` starts a note which is held 
+        - pattern: describes a sequence of notes, kind of like a piano roll. `1 to 9` (volume) starts a note which is held 
           for subsequent `-`. The note is ended with any other character than `-`. `|`, `.` and ` ` are ignored, 
           used for visual assist only. These are particularly useful for drum patterns.
-
+        - subdivs: Subdivisions per beat.
+        
 A nonsensical example:
 ```c#
 NSequence seqKeysChorus = CreateSequence(2, new NSequenceElements

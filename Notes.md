@@ -42,5 +42,5 @@ MouseDown sequence looks like this:
 # Midi Playing
 There a couple of options for playing midi locally.
 
-- Since the built-in Windows GM player sounds terrible, you can replace it with [virtualmidisynth](https://coolsoft.altervista.org/en/virtualmidisynth) and yor favorite soundfont.
+- Since the built-in Windows GM player sounds terrible, you can replace it with [virtualmidisynth](https://coolsoft.altervista.org/en/virtualmidisynth) and your favorite soundfont.
 - If you are using a DAW for sound generation, you can use a virtual midi loopback like [loopMIDI](http://www.tobias-erichsen.de/software/loopmidi.html) to send to it.
