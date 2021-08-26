@@ -6,6 +6,9 @@
 - Main toolbar has global transport control.
 - Basically open a .neb file, press compile, then run.
 - Settings and log are in `C:\Users\<user>\AppData\Local\Nebulator`.
+- Rather than spending the effort on a built-in script editor, use your favorite external text editor. The application will watch for
+  changes you make and indicate that recompile is needed. I use Sublime - you can associate .neb files with .cs for pretty-close syntax coloring.
+
 
 # The Files
 See the Examples directory for material while perusing this.

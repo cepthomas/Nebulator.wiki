@@ -2,4 +2,3 @@
 * [General Script Syntax](ScriptSyntax)
 * [API for Nebulator](ScriptApi)
 * [Script Definitions](ScriptDefinitions)
-* [Misc Tech Notes](Notes)

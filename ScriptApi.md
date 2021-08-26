@@ -24,6 +24,11 @@ Midi and OSC are supported by Nebulator (or at least reasonable subsets). When c
 
 The help button will show you the devices on your computer.
 
+
+There a couple of options for playing midi locally.
+- Since the built-in Windows GM player sounds terrible, you can replace it with [virtualmidisynth](https://coolsoft.altervista.org/en/virtualmidisynth) and your favorite soundfont.
+- If you are using a DAW for sound generation, you can use a virtual midi loopback like [loopMIDI](http://www.tobias-erichsen.de/software/loopmidi.html) to send to it.
+
 ## Musical Notes
 The specification of notes (single, chord tones, scale notes) accomodates several flavors. Note numbers are the midi
 values but as `double` to support microtonal.
